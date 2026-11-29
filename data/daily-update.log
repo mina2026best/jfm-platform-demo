@@ -6703,3 +6703,122 @@ FileNotFoundError: [Errno 2] No such file or directory: 'node'
   · rss.xml · 30 条资讯
 [warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
 ===== [3/4] 提交 =====
+===== [0/4] 对齐线上 2026-11-29 13:45:04 =====
+error: RPC failed; curl 28 Recv failure: Operation timed out
+fatal: expected flush after ref listing
+[warn] fetch 失败（网络），按本地状态继续
+===== [1/4] 抓取资讯 =====
+== 源抓取统计 ==
+  重庆招考网: 52 条候选
+  人民网重庆: 10 条候选
+  重庆市教育考试院: 76 条候选
+  重庆市教育委员会: 67 条候选
+  上游新闻: 0 条候选
+  重庆市政府网: 7 条候选
+  中国教育在线: 60 条候选
+  新华网重庆: 7 条候选
+  重庆日报: 2 条候选
+  教育部: 62 条候选
+  渝中区教委: 1 条候选
+  华龙网: 11 条候选
+  重庆大学新闻网: 34 条候选
+  华龙网教育: 6 条候选
+  大渝网: 0 条候选
+  重庆网络广播电视台: 5 条候选
+  中国教育新闻网: 239 条候选
+== 去重后新候选: 221 条（每源限 25） ==
+   · 重庆市2026年下半年中小学教师资格考试（面试）温馨提示 2026-11-26 | https://www.cqzk.com.cn/SHKS/SHKS_news/2125794858080243712.html
+   · 2027年重庆市高等职业教育分类考试专业技能测试考试说明 2026-11-11 | https://www.cqzk.com.cn/PTGK/PTGK_news/2120375920848637952.html
+   · 重庆市2026年各类成人高校招生录取最低控制分数线 2026-11-11 | https://www.cqzk.com.cn/CRKS/CRKS_news/2120358365715075072.html
+   · 重庆市2026年下半年高等教育自学考试毕业申请办理有关事宜的公告 2026-11-09 | https://www.cqzk.com.cn/ZXKS/ZXKS_news/2119602530571358208.html
+   · 重庆市2026年高职分类考试成绩公布时间 2026-03-24 | https://www.cqzk.com.cn/announcement/2036397436177195008.html
+   · 2027年重庆市高等职业教育分类考试专业技能测试考... | https://www.cqzk.com.cn/PTGK/PTGK_news/2120375920848637952.html
+   · 2026年普通高校招生第七阶段（高职专科批）第二次... | https://www.cqzk.com.cn/PTGK/PTGK_news/2086290914155405312.html
+   · 2026—2027学年度第一学期普通高中学业水平合格性... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/2108026031468810240.html
+   · 2025-2026学年度第二学期普通高中学业水平合格性考... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/2035894402426839040.html
+   · 2025-2026学年度第一学期普通高中学业水平合格性考... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/1967473383513497600.html
+   · 关于2024-2025学年度第二学期普通高中学业水平合格... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/1907706935845158912.html
+   · 2023-2024学年度第二学期普通高中学业水平合格性考... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/1773610690454487040.html
+[ok] 新增发布 0 条；v2.0 门槛拦截 100 条；collected 累计 90 条
+[v2.3-dedupe] 近重复剔除 3 条
+[v2.0-filter] seed 剔除 24 条
+[build] src/data-news.js：108 条（种子 21 + 采集已审 87）
+===== [1.5/4] 八卦社每日整理 =====
+[auto] 种子 19 页：7644783534401424678, 7698203458721788520, 7665946298722180736, 7694872958120502373, 7682991429920139363, 7628920200825556264, 7641052428171948451, 7523957918183394620, 7367049783636248576, 7441518094729678114, 7675651982354338752, 7691536627596617954, 7649672539999948066, 7422970398364552474, 7509927192986634249, 7509922829627721737, 7521200368466823187, 7509903950947223563, 7310178984405436428
+Traceback (most recent call last):
+  File "/Users/agent/Documents/site/bagua_auto.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/agent/Documents/site/bagua_auto.py", line 121, in main
+    pages = run_node(CRAWL_JS, seeds)
+  File "/Users/agent/Documents/site/bagua_auto.py", line 60, in run_node
+    r = subprocess.run(['node', '-e', js] + urls, capture_output=True, text=True, timeout=timeout)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1970, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'node'
+[warn] 八卦社自动采集异常，继续管线
+[bagua] inbox 无新投递（通道 A/B 均空）
+===== [2/4] 重建站点 =====
+  · artmap 自动重生成 · 195 键
+[build] 多页构建 OK · 46 项 · 合计 831 KB
+  · CAL_NODES · 21 个节点
+  · PHOTO_DIM · 105 张
+  · assets/app.60f29c1f.css · 124 KB
+  · assets/app.5bb18285.js · 293 KB
+  · assets/data.625bb685.js · 233 KB
+  · index.html · 33 KB · sha256:028614404c96
+  · news.html · 32 KB · sha256:ba8ce912ad53
+  · calendar.html · 30 KB · sha256:7b5e88fb2b2a
+  · policy.html · 37 KB · sha256:883a4007154b
+  · quiz.html · 19 KB · sha256:790c46e665c6
+  · schools.html · 25 KB · sha256:35e53d782770
+  · schools-xx.html · 19 KB · sha256:3a3ecf198c25
+  · schools-cz.html · 19 KB · sha256:e90aa2d466af
+  · schools-gz.html · 19 KB · sha256:7c85281751a5
+  · zhuanye.html · 21 KB · sha256:375fb0382324
+  · schools-liangjiang.html · 19 KB · sha256:c733eb0494a3
+  · schools-map.html · 19 KB · sha256:cde1edfd983d
+  · schools-tier.html · 24 KB · sha256:60d61027f58f
+  · schools-koubei.html · 19 KB · sha256:0e4323434984
+  · schools-guide.html · 19 KB · sha256:bb3d26fb4528
+  · compare.html · 20 KB · sha256:d69365f18f59
+  · zy.html · 29 KB · sha256:52590f4fe601
+  · daxue.html · 22 KB · sha256:4807ccc8ac1d
+  · xiaoxue.html · 19 KB · sha256:6126199488dc
+  · chuzhong.html · 19 KB · sha256:d7f7d4fd2901
+  · gaozhong.html · 20 KB · sha256:8963a4f2954e
+  · forum.html · 20 KB · sha256:d7ebdf42c1e8
+  · community.html · 21 KB · sha256:f33a3921f170
+  · life.html · 22 KB · sha256:bfa10bf01a69
+  · beans.html · 18 KB · sha256:a5d3b302d740
+  · me.html · 22 KB · sha256:547cd283aeed
+  · plans.html · 19 KB · sha256:23b2c046e5ad
+  · biz.html · 18 KB · sha256:4e3bb70ebcc5
+  · data-sources.html · 18 KB · sha256:856b12dff8f1
+  · daohang.html · 18 KB · sha256:69eb22d16fd9
+  · about.html · 20 KB · sha256:cfb743de74cf
+  · search.html · 18 KB · sha256:34d69637cb09
+  · contact.html · 20 KB · sha256:542ea220e803
+  · wiki.html · 22 KB · sha256:95c7f5ff8f41
+  · problems.html · 18 KB · sha256:88c36a496a1c
+  · faq.html · 35 KB · sha256:2d81d2d4e8a8
+  · sitemap.html · 18 KB · sha256:b9b970251219
+  · articles/ · 大学详情页 129 页
+  · qu/ · 区县专题页 11 页
+  · articles/ · 257 篇详情页（34 个旧文件已转为跳转）
+  · rss.xml · 30 条资讯
+[warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
+===== [3/4] 提交 =====

@@ -1,6 +1,20 @@
 /* ---------- 资讯数据（由 collect.py 生成 · 请勿手改；改内容请编辑 src/news/seed.json 后重新运行） ---------- */
 var NEWS_FEED = [
   {
+    "t": "山西2027年高考最后一次补报名12月3日至4日进行",
+    "url": "https://www.eol.cn/kaoshi/gaokao/gkzx/202612/t20261201_2801261.shtml",
+    "src": "中国教育在线",
+    "cat": "升学动态",
+    "sum": "经研究，定于2026年12月3日8:00—4日18:00进行2027年普通高考网上补报名(最后一次)工作。",
+    "stages": [
+      "高考志愿"
+    ],
+    "date": "2026-12-01",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "高考没有所谓的“抄近道”！23名家长花208万元办“异地高考”被坑，中介失联",
     "url": "https://www.cqnews.net/web/content_1575855445435359232.html",
     "src": "华龙网",
@@ -1336,4 +1350,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-01 07:59", "seed": 21, "collected": 87, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-01 13:31", "seed": 21, "collected": 88, "fetchedPending": 0};

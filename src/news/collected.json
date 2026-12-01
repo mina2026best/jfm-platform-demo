@@ -1130,5 +1130,19 @@
     "body": "",
     "reviewed": true,
     "auto": true
+  },
+  {
+    "t": "山西2027年高考最后一次补报名12月3日至4日进行",
+    "url": "https://www.eol.cn/kaoshi/gaokao/gkzx/202612/t20261201_2801261.shtml",
+    "src": "中国教育在线",
+    "cat": "升学动态",
+    "sum": "经研究，定于2026年12月3日8:00—4日18:00进行2027年普通高考网上补报名(最后一次)工作。",
+    "stages": [
+      "高考志愿"
+    ],
+    "date": "2026-12-01",
+    "body": "",
+    "reviewed": true,
+    "auto": true
   }
 ]

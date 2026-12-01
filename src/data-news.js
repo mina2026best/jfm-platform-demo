@@ -15,6 +15,30 @@ var NEWS_FEED = [
     "auto": true
   },
   {
+    "t": "【市教委】智慧课程、新工科亮眼！重庆再认定230门一流本科课程",
+    "url": "https://www.cq.gov.cn/ywdt/zwhd/bmdt/202612/t20261201_16507051.html",
+    "src": "重庆市政府网",
+    "cat": "政策速递",
+    "sum": "",
+    "stages": [],
+    "date": "2026-12-01",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
+    "t": "【铜梁区】“AI+校园安全”守护乡村学子上学路",
+    "url": "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202612/t20261201_16506975.html",
+    "src": "重庆市政府网",
+    "cat": "安全提醒",
+    "sum": "",
+    "stages": [],
+    "date": "2026-12-01",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "高考没有所谓的“抄近道”！23名家长花208万元办“异地高考”被坑，中介失联",
     "url": "https://www.cqnews.net/web/content_1575855445435359232.html",
     "src": "华龙网",
@@ -1350,4 +1374,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-01 13:45", "seed": 21, "collected": 88, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-02 07:41", "seed": 21, "collected": 90, "fetchedPending": 0};

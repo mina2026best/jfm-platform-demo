@@ -7502,3 +7502,22 @@ FileNotFoundError: [Errno 2] No such file or directory: 'node'
   · rss.xml · 30 条资讯
 [warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
 ===== [3/4] 提交 =====
+[main ad53cc78e] 每日资讯自动更新 2026-12-02
+ Committer: aiagent <agent@minadeMac-mini.lan>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 440 files changed, 1515 insertions(+), 1308 deletions(-)
+ rename assets/{data.3c3940a3.js => data.ceef8359.js} (99%)
+===== [4/4] 推送 GitHub Pages =====
+   259cca9b2..ad53cc78e  main -> main
+PUSH OK
+===== 完成 2026-12-02 07:41:33 =====

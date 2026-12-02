@@ -7521,3 +7521,119 @@ After doing this, you may fix the identity used for this commit with:
    259cca9b2..ad53cc78e  main -> main
 PUSH OK
 ===== 完成 2026-12-02 07:41:33 =====
+===== [0/4] 对齐线上 2026-12-02 13:45:05 =====
+===== [1/4] 抓取资讯 =====
+== 源抓取统计 ==
+  重庆市教育委员会: 68 条候选
+  重庆招考网: 52 条候选
+  重庆市教育考试院: 76 条候选
+  重庆市政府网: 5 条候选
+  重庆日报: 0 条候选
+  新华网重庆: 9 条候选
+  华龙网: 6 条候选
+  渝中区教委: 1 条候选
+  人民网重庆: 9 条候选
+  上游新闻: 0 条候选
+  中国教育在线: 60 条候选
+  重庆大学新闻网: 33 条候选
+  中国教育新闻网: 225 条候选
+  华龙网教育: 6 条候选
+  教育部: 65 条候选
+  大渝网: 0 条候选
+  重庆网络广播电视台: 6 条候选
+== 去重后新候选: 214 条（每源限 25） ==
+   · 2026年大中小学国家安全教育一体化建设论坛在渝举行 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202611/t20261126_16479052.html
+   · 我市部署2027届高校毕业生就业创业工作 全力促进毕业生高质量充分就业 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202611/t20261126_16479045.html
+   · 三连冠！市教委高校代表队再夺全市主题知识竞赛一等奖 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202611/t20261126_16479036.html
+   · 高质量评估评价推动高校分类特色发展——重庆市2026年高校教育质量评估能力提升培训班在西安交通大学举办 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202611/t20261127_16483782.html
+   · 推动成渝地区双城经济圈建设教育联合专项组2026年度工作会议召开 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202611/t20261127_16485728.html
+   · 市委教育工委举行学习贯彻党的二十届五中全会精神宣讲报告会 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202611/t20261118_16433329.html
+   · 重庆市教育委员会关于重庆市第八届大学生艺术展演活动获奖情况的公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16510144.html
+   · 重庆市教育委员会直属事业单位2026年第三季度公开遴选工作人员进入资格复审人员名单公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16508185.html
+   · 重庆市教育委员会直属事业单位2026年第三季度公开招聘工作人员进入资格复审人员名单公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16508158.html
+   · 第六届重庆市大学生会计信息化竞赛拟获奖情况公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16506389.html
+   · 关于第十六届全国大学生电子商务“创新、创意及创业”挑战赛重庆市选拔赛拟获奖情况公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16506360.html
+   · 2026年高教社杯全国大学生数学建模竞赛（重庆赛区）拟获奖情况公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202611/t20261125_16472599.html
+[ok] 新增发布 0 条；v2.0 门槛拦截 100 条；collected 累计 93 条
+[v2.3-dedupe] 近重复剔除 3 条
+[v2.0-filter] seed 剔除 24 条
+[build] src/data-news.js：111 条（种子 21 + 采集已审 90）
+===== [1.5/4] 八卦社每日整理 =====
+[auto] 种子 19 页：7665946298722180736, 7694872958120502373, 7644783534401424678, 7698203458721788520, 7682991429920139363, 7628920200825556264, 7641052428171948451, 7523957918183394620, 7367049783636248576, 7441518094729678114, 7675651982354338752, 7691536627596617954, 7649672539999948066, 7422970398364552474, 7509927192986634249, 7509922829627721737, 7521200368466823187, 7509903950947223563, 7310178984405436428
+Traceback (most recent call last):
+  File "/Users/agent/Documents/site/bagua_auto.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/agent/Documents/site/bagua_auto.py", line 121, in main
+    pages = run_node(CRAWL_JS, seeds)
+  File "/Users/agent/Documents/site/bagua_auto.py", line 60, in run_node
+    r = subprocess.run(['node', '-e', js] + urls, capture_output=True, text=True, timeout=timeout)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1970, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'node'
+[warn] 八卦社自动采集异常，继续管线
+[bagua] inbox 无新投递（通道 A/B 均空）
+===== [2/4] 重建站点 =====
+  · artmap 自动重生成 · 195 键
+[build] 多页构建 OK · 46 项 · 合计 831 KB
+  · CAL_NODES · 21 个节点
+  · PHOTO_DIM · 105 张
+  · assets/app.60f29c1f.css · 124 KB
+  · assets/app.5bb18285.js · 293 KB
+  · assets/data.ee6ef9a0.js · 234 KB
+  · index.html · 33 KB · sha256:cacdfbe6d418
+  · news.html · 32 KB · sha256:4ac9f071c575
+  · calendar.html · 30 KB · sha256:dc4657133123
+  · policy.html · 37 KB · sha256:85d18fbd9078
+  · quiz.html · 19 KB · sha256:a433ff21d1ff
+  · schools.html · 25 KB · sha256:2543e98e32fc
+  · schools-xx.html · 19 KB · sha256:37be145e325f
+  · schools-cz.html · 19 KB · sha256:afe3994b33e6
+  · schools-gz.html · 19 KB · sha256:21655c1eb071
+  · zhuanye.html · 21 KB · sha256:baa988ddfe07
+  · schools-liangjiang.html · 19 KB · sha256:4933c7483c45
+  · schools-map.html · 19 KB · sha256:2e1f742897db
+  · schools-tier.html · 24 KB · sha256:4ba657a42922
+  · schools-koubei.html · 19 KB · sha256:c22211f8f89b
+  · schools-guide.html · 19 KB · sha256:37d88763f49b
+  · compare.html · 20 KB · sha256:c96870a46717
+  · zy.html · 29 KB · sha256:c8cddde3001a
+  · daxue.html · 22 KB · sha256:2e203e102f6b
+  · xiaoxue.html · 19 KB · sha256:b52aef33db38
+  · chuzhong.html · 19 KB · sha256:a4324582c537
+  · gaozhong.html · 20 KB · sha256:0a956184db69
+  · forum.html · 20 KB · sha256:262850e898ee
+  · community.html · 21 KB · sha256:33818e6274c3
+  · life.html · 22 KB · sha256:362f7f162bae
+  · beans.html · 18 KB · sha256:a9112caa8553
+  · me.html · 22 KB · sha256:ed9e1bd7b80f
+  · plans.html · 19 KB · sha256:7deace41bed2
+  · biz.html · 18 KB · sha256:cf9e93fb8c4a
+  · data-sources.html · 18 KB · sha256:81046b789670
+  · daohang.html · 18 KB · sha256:0941673c784d
+  · about.html · 20 KB · sha256:cee8dac55753
+  · search.html · 18 KB · sha256:211372e93d43
+  · contact.html · 20 KB · sha256:d83c97326c3f
+  · wiki.html · 22 KB · sha256:f4a01fe63377
+  · problems.html · 18 KB · sha256:b0d80691236c
+  · faq.html · 35 KB · sha256:c76198d8fe02
+  · sitemap.html · 18 KB · sha256:bc27006bc668
+  · articles/ · 大学详情页 129 页
+  · qu/ · 区县专题页 11 页
+  · articles/ · 257 篇详情页（34 个旧文件已转为跳转）
+  · rss.xml · 30 条资讯
+[warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
+===== [3/4] 提交 =====

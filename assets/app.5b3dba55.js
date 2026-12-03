@@ -1808,7 +1808,12 @@ function renderMeStats(){
     if(t) openTarget(t);
   });
   if(location.hash){
-    var t = document.querySelector(location.hash);
+    /* v1.18：浏览器地址栏与分享链接会把 CJK hash 百分号编码（#高考 → #%E9%AB%98%E8%80%83），
+       直接 querySelector 会抛 SyntaxError 并中断 app.js 顶层初始化——先解码、再容错查询 */
+    var sel = location.hash;
+    try { sel = decodeURIComponent(sel); } catch(e){}
+    var t = null;
+    try { t = document.querySelector(sel); } catch(e){}
     if(t) openTarget(t);
   }
 })();
@@ -1886,14 +1891,14 @@ function initStageDeepLink(){
   var key;
   try { key = decodeURIComponent(h.slice(1)); } catch(e) { key = h.slice(1); }
   if(STAGE_HASH_KEYS.indexOf(key) < 0) return;      // 白名单：hash 不参与选择器拼接
-  var btn = document.querySelector('#calendar .cal-filter .ff[data-cf="' + key + '"]');
+  var btn = document.querySelector('#calendar .ff[data-cf="' + key + '"]');   // v1.18：v1.16 视图/学段工具条重构后不再有 .cal-filter 容器，改为不依赖容器
   if(btn) filterCal(key);                            // 日历页：按学段过滤
   var d = document.querySelector('#wiki details[data-cat="' + key + '"]');
   if(d){
     document.querySelectorAll('#wiki details[open]').forEach(function(x){ if(x !== d) x.open = false; });
     d.open = true;                                   // 百科页：只展开命中的那一阶段
   }
-  var target = btn ? document.querySelector('#calendar .cal-filter') : d;
+  var target = btn ? document.querySelector('#calendar .cal-tools') || document.querySelector('#calendar') : d;
   if(target && target.scrollIntoView) target.scrollIntoView({ block: 'center' });
 }
 

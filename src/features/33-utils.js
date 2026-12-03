@@ -92,7 +92,12 @@ function renderMeStats(){
     if(t) openTarget(t);
   });
   if(location.hash){
-    var t = document.querySelector(location.hash);
+    /* v1.18：浏览器地址栏与分享链接会把 CJK hash 百分号编码（#高考 → #%E9%AB%98%E8%80%83），
+       直接 querySelector 会抛 SyntaxError 并中断 app.js 顶层初始化——先解码、再容错查询 */
+    var sel = location.hash;
+    try { sel = decodeURIComponent(sel); } catch(e){}
+    var t = null;
+    try { t = document.querySelector(sel); } catch(e){}
     if(t) openTarget(t);
   }
 })();

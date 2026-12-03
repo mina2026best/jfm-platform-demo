@@ -27,14 +27,14 @@ function initStageDeepLink(){
   var key;
   try { key = decodeURIComponent(h.slice(1)); } catch(e) { key = h.slice(1); }
   if(STAGE_HASH_KEYS.indexOf(key) < 0) return;      // 白名单：hash 不参与选择器拼接
-  var btn = document.querySelector('#calendar .cal-filter .ff[data-cf="' + key + '"]');
+  var btn = document.querySelector('#calendar .ff[data-cf="' + key + '"]');   // v1.18：v1.16 视图/学段工具条重构后不再有 .cal-filter 容器，改为不依赖容器
   if(btn) filterCal(key);                            // 日历页：按学段过滤
   var d = document.querySelector('#wiki details[data-cat="' + key + '"]');
   if(d){
     document.querySelectorAll('#wiki details[open]').forEach(function(x){ if(x !== d) x.open = false; });
     d.open = true;                                   // 百科页：只展开命中的那一阶段
   }
-  var target = btn ? document.querySelector('#calendar .cal-filter') : d;
+  var target = btn ? document.querySelector('#calendar .cal-tools') || document.querySelector('#calendar') : d;
   if(target && target.scrollIntoView) target.scrollIntoView({ block: 'center' });
 }
 

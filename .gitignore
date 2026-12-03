@@ -5,3 +5,11 @@ _dark_tmp.html
 .DS_Store
 __pycache__/
 *.pyc
+# v1.18：过程产物不入库（check_links.py --hygiene-only 同步拦截）
+shots-*.png
+douyin-probe.json
+douyin-user-probe.json
+link-audit.json
+COMMIT_MSG_TMP*.txt
+.openclaw/
+verify/

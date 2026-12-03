@@ -80,8 +80,50 @@ def check(u, tries=2):
     return 'ERR'
 
 
+# ============ v1.18：served-root 卫生守卫 ============
+# 每次纠偏沉淀成机器规则：过程产物/探针输出/内部文档不再进入公开服务的仓库根目录。
+# GitHub Pages 会把根目录全部文件公开托管——内部 SOP、探针产物、过程截图都不是站点内容。
+import fnmatch
+HYGIENE_DENY_FILES = [
+    'shots-*.png',                    # 验证截图（归 git 历史，不归站点）
+    'douyin-probe.json', 'douyin-user-probe.json', 'link-audit.json',
+    'COMMIT_MSG_TMP*.txt',            # 探针/巡检生成物
+    'refilter_*.py', 'douyin_meta_probe.py', 'douyin_user_probe.py',  # 一次性探针脚本
+    '交接文档.md', '公众号启动包.md', '埋点与域名切换SOP.md', '性能与SEO检查报告.md',
+    '站点地图与导航层级.md', '网站设计评估报告*.md', '部署指南-国内免费上线.html',
+    '四专家评估报告*.html', '门户对齐对照表.html', '项目待办与决策清单.html',  # 内部运营文档
+]
+HYGIENE_DENY_DIRS = ['.openclaw', 'verify']  # Agent 工具残留 / 一次性登录脚本
+
+def check_hygiene():
+    bad = []
+    entries = os.listdir(ROOT)
+    for pat in HYGIENE_DENY_FILES:
+        for e in entries:
+            if fnmatch.fnmatch(e, pat) and os.path.isfile(os.path.join(ROOT, e)):
+                bad.append(e)
+    for d in HYGIENE_DENY_DIRS:
+        if os.path.isdir(os.path.join(ROOT, d)):
+            bad.append(d + '/')
+    if bad:
+        print('[hygiene] ⚠️ 公开服务根目录发现 %d 项过程产物（GitHub Pages 会全部公开托管）：' % len(bad))
+        for b in bad[:15]:
+            print('  - ' + b)
+        print('[hygiene] 处置：截图/探针产物 → git rm（git 历史即归档）；内部文档 → 移到仓库外的 jfm-内部资料/；'
+              '确认不再需要后才可入库。')
+        return 1
+    print('[hygiene] ✓ served-root 干净')
+    return 0
+
+
 def main():
     quiet = '--quiet' in sys.argv
+    hygiene_bad = check_hygiene()
+    if '--hygiene-only' in sys.argv:
+        return hygiene_bad
+    if hygiene_bad:
+        print('[check_links] 卫生守卫未过，跳过外链巡检（先清理再巡）')
+        return 1
     urls = collect_urls()
     targets = sorted(urls.keys())
     if not quiet:

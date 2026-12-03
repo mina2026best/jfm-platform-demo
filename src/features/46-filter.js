@@ -33,6 +33,8 @@ function filterTerms(cat){
   applyTermFilter();
 }
 function applyTermFilter(){
+  var fold = document.getElementById('term-fold');          // v1.19：词典折叠后，搜索/筛选自动展开
+  if(fold && !fold.open && ((document.getElementById('term-q') || {}).value || document.querySelector('#term-filter .ff.on') && document.querySelector('#term-filter .ff.on').dataset.tf !== 'all')) fold.open = true;
   var qEl = document.getElementById('term-q');
   var q = qEl ? qEl.value.trim().toLowerCase() : '';
   var cat = 'all';

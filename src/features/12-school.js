@@ -63,17 +63,35 @@ function filterSchools(kind){
   });
   applySchoolFilters();
 }
+/* v1.19：总览页 90 校全量在 DOM，首屏 20 + 加载更多（降页长不减模块） */
+var SCHOOLS_SHOWN = 20;
+function schoolsMore(){ SCHOOLS_SHOWN += 30; applySchoolFilters(); }
 function applySchoolFilters(){
   var g = document.getElementById('school-grid'); if(!g) return;
-  var n = 0;
+  var n = 0, total = 0;
   g.querySelectorAll('.school-card').forEach(function(card){
     var okN = schoolFilter === 'all' || (card.getAttribute('data-nature') || '') === schoolFilter;
     var okQ = schoolRegion === 'all' || (card.getAttribute('data-qu') || '') === schoolRegion;
     var okS = schoolStage === 'all' || (card.getAttribute('data-stage') || '') === schoolStage;
     var show = okN && okQ && okS;
-    card.style.display = show ? '' : 'none';
-    if(show) n++;
+    if(show){
+      total++;
+      card.style.display = (total <= SCHOOLS_SHOWN) ? '' : 'none';
+      if(total <= SCHOOLS_SHOWN) n++;
+    } else {
+      card.style.display = 'none';
+    }
   });
+  var more = document.getElementById('sc-more');
+  if(total > n){
+    if(!more){
+      more = document.createElement('div');
+      more.id = 'sc-more'; more.className = 'cmp-note';
+      more.style.textAlign = 'center'; more.style.padding = '14px 0';
+      g.appendChild(more);
+    }
+    more.innerHTML = '<button class="btn-main" onclick="schoolsMore()">再看更多（已显示 ' + n + ' / ' + total + ' 所）</button>';
+  } else if(more){ more.remove(); }
   var emptyEl = document.getElementById('sc-empty');
   if(n === 0){
     if(!emptyEl){

@@ -179,6 +179,8 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
 <!-- v0.63：首屏尾部下沉——信任数字之后立刻接「三个关口」（家长自定位），要闻/快捷通道/任务入口移到三关口之后 -->
 <section id="home-top">
   <div class="wrap">
+      <div id="today-tip" hidden></div>
+      <div id="recent-strip" class="recent-strip" hidden></div>
     <div class="home-grid2">
       <div>
         <h3 style="font-family:var(--serif);font-size:18px;color:var(--navy);margin:0 0 10px">重庆招考快讯 <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em">考试院 · 教委 · 官方渠道置顶</span> <a href="news.html" style="font-size:12.5px;color:var(--accent);text-decoration:none;margin-left:8px">进入资讯中心 →</a></h3>
@@ -580,7 +582,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     <div class="sec-head"><span class="no">01.6 · 八卦社</span><h2>升学圈都在聊什么 · 自媒体观点索引</h2></div>
     <p class="sec-desc">基于抖音、小红书等平台公开内容的<b>观点索引摘要</b>：AI 转述核心信息并识别风险，营销话术与违规内容一票否决。所有内容均为自媒体个人观点，<b>非官方政策、不构成填报建议</b>——正式信息请看上方编辑部精选与政策库。</p>
     <div class="bg-banner">⚠️ 免责声明：本板块仅汇总自媒体博主公开观点，不属于重庆市教委、教育考试院官方政策，不构成志愿填报、择校决策建议。招生、志愿相关正式信息请以官方发布为准。本平台不对博主观点真实性负责。</div>
-    <div class="news-toolbar">
+    <details class="sec-fold" id="bagua-fold"><summary><span class="sf-t">展开自媒体观点索引（主播声量与条目）</span><span class="sf-hint">默认折叠 · 展开后可按学段筛选</span></summary><div style="padding:0 18px 16px"><div class="news-toolbar">
       <div class="fact-filter news-filter" id="bagua-filter">
         <button class="ff on" data-bg="all" data-label="全部" onclick="setBaguaFilter('all')">全部</button>
         <button class="ff" data-bg="小升初" data-label="小升初" onclick="setBaguaFilter('小升初')">小升初</button>
@@ -593,6 +595,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     <div class="news-grid" id="bagua-list"></div>
     <div id="bagua-more" style="text-align:center;margin:18px 0 6px" hidden></div>
     <p class="cmp-note" id="bagua-meta" style="margin-top:10px"></p>
+    </div></details>
     <p class="cmp-note" style="margin-top:6px">收录说明：内容经三重处理——①仅转述公开要点（禁止搬运原文）；②风控检测（违规话术一票否决、疑似捷径/推销标记待人工复核）；③每日去重。高风限内容直接跳过入库，永不展示。</p>
   </div>
 </section>
@@ -765,7 +768,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
             <button class="ff" data-tf="政策" onclick="filterTerms('政策')">政策（7）</button>
             <button class="ff" data-tf="生活" onclick="filterTerms('生活')">生活（2）</button>
           </div>
-        <dl>
+        <details class="sec-fold" id="term-fold" style="margin:12px 0 0"><summary><span class="sf-t">展开全部 53 条词典</span><span class="sf-hint">默认折叠 · 可先搜索或按分类筛</span></summary><div style="padding:0 18px 16px"><dl>
           <dt data-tg="入学">三对口</dt><dd>户籍、居住地、学籍三者对口，是公办小学入学的基本核对逻辑。</dd>
           <dt data-tg="入学">六年一户</dt><dd>同一套住房 6 年内只提供一户家庭的入学学位（小学口径；初中为三年一户）。各区细则有差异，以当年区县口径为准。</dd>
           <dt data-tg="升学">指标到校</dt><dd>市级重点高中把 70% 招生计划分配到辖区初中，校内竞争而非全区竞争。</dd>
@@ -819,7 +822,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
           <dt data-tg="升学">四大金刚</dt><dd>民间对一中、南开、八中、巴蜀四所头部中学的并称；非官方分类、口径有年代差异，不构成择校建议。</dd>
           <dt data-tg="升学">四小金刚</dt><dd>民间对 18 中、11 中、求精中学、29 中四所中学的并称（口径有年代差异）；非官方分类，办学关系详见<a href="schools.html">学校档案</a>。<span style="color:var(--muted)">来源附注（2026-11-12 核）：并称口径见重庆教育（市教委官方新媒体账号）2020-08-18 原发《又有新称呼，重庆高中"四小金刚"来了！》，全文经「升学找我」转载 <a href="https://go.cqmmgo.com/forum-462534-thread-94601597711077251-1-1.html" target="_blank" rel="noopener" style="overflow-wrap:anywhere">https://go.cqmmgo.com/forum-462534-thread-94601597711077251-1-1.html</a> （C级转载·四校构成与口径说明齐全；原帖分数线数据不转引）。民间口径、有年代差异。</span></dd>
           <dt data-tg="升学">五朵金花</dt><dd>民间对五所知名小学的并称：巴蜀小学、人和街小学、人民小学、谢家湾小学、树人小学；非官方评价，不构成择校建议。</dd>
-        </dl>
+        </dl></div></details>
       </aside>
     </div>
     <h3 style="font-family:var(--serif);font-size:19px;color:var(--navy);margin:30px 0 6px">备考权威资源索引（官方渠道 · 2026-11-01 逐条验证）</h3>
@@ -1377,14 +1380,11 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     <p class="sc-stats" id="sc-stats"></p>
     <div class="school-grid" id="school-grid"></div>
       <div id="sch-cmp-panel" aria-live="polite"></div></div></details>
-    <h3 class="qug-h" style="margin-top:26px">两江新区升学专题（原江北/渝北家长必读）</h3>
-    <div id="lj-guide"></div>
+    <details class="sec-fold" id="fold-lj-guide"><summary><span class="sf-t">两江新区升学专题（原江北/渝北家长必读）</span><span class="sf-hint">默认折叠 · 点开查看</span></summary><p class="cmp-note" style="margin:10px 18px 0">完整版见分册页 <a href="schools-liangjiang.html">两江专题 →</a></p><div style="padding:14px 18px 4px"><div id="lj-guide"></div></div></details>
     <details class="sec-fold" style="margin-top:26px"><summary><span class="sf-t">按通勤看学校 · 主城九区示意</span><span class="sf-hint">地图 · 展开查看</span></summary><h3 class="qug-h" style="margin-top:26px">按通勤看学校 · 主城九区示意</h3>
     <div id="school-map"></div></details>
-    <h3 class="qug-h" style="margin-top:26px">七龙珠系办学图谱（直属 / 分校区 / 共办校怎么区分）</h3>
-    <div id="dragon-graph"></div>
-    <h3 id="sec-koubei" class="qug-h" style="margin-top:26px">各区口碑小学参考名单（民间口径 · 不排位次）</h3>
-    <div id="koubei-list"></div>
+    <details class="sec-fold" id="fold-dragon-graph"><summary><span class="sf-t">七龙珠系办学图谱（直属 / 分校区 / 共办校怎么区分）</span><span class="sf-hint">默认折叠 · 点开查看</span></summary><p class="cmp-note" style="margin:10px 18px 0">64 实体完整版见 <a href="chuzhong.html#dragon-graph">初中名校库 · 七系办学图谱 →</a></p><div style="padding:14px 18px 4px"><div id="dragon-graph"></div></div></details>
+    <details class="sec-fold" id="fold-koubei-list"><summary><span class="sf-t">各区口碑小学参考名单（民间口径 · 不排位次）</span><span class="sf-hint">默认折叠 · 点开查看</span></summary><p class="cmp-note" style="margin:10px 18px 0">完整 60 校与区县筛选见 <a href="schools-koubei.html">口碑名单分册 →</a></p><div style="padding:14px 18px 4px"><div id="koubei-list"></div></div></details>
     <h3 id="sec-tier" class="qug-h" style="margin-top:26px">名校梯队 · 民间口径参考（小学 / 初中 / 高中）</h3>
     <div class="cmp-note" style="margin-bottom:12px"><b>必读声明</b>　以下梯队为<b>民间流传口径</b>综合整理：无官方背书、<b>梯队内不分先后</b>、动态变化（民转公/集团化持续推进）；不构成择校建议，具体以当年招生政策与孩子适配度为准。小学梯队依据官方示范小学历批评定名单（见上方 A 段）；中学梯队为民间口径，各校客观事实（关系/师资/招生）见<a href="#dragon-graph">七龙珠系办学图谱</a>与<a href="gaozhong.html">高中与联招库</a>。</div>
     <div class="dx-notes">
@@ -1397,9 +1397,9 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     <div id="yh-guide"></div>
     <h3 class="qug-h" style="margin-top:26px">划片公告速查（9 区 · 2026/2025 官方直链）</h3>
     <div id="pq-guide"></div>
-    <h3 id="sec-qu" class="qug-h">区县入学指南 · 官方入口（11 区）</h3>
+    <details class="sec-fold" id="fold-qu-guide"><summary><span class="sf-t">区县入学指南 · 官方入口（11 区）</span><span class="sf-hint">默认折叠 · 点开查看</span></summary><div style="padding:14px 18px 4px"><h3 id="sec-qu" class="qug-h">区县入学指南 · 官方入口（11 区）</h3>
     <p class="sec-desc">各区招生细则由辖区教委发布：点击直达区政府/区教委官方页面，逐区附办理要点。入口于 2026-09-30 全部实测可达。</p>
-    <div class="qug-grid" id="qu-guide"></div>
+    <div class="qug-grid" id="qu-guide"></div></div></details>
   </div>
 </section>
 
@@ -1889,7 +1889,8 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
         </div>
         <div id="me-profile-out" class="me-out">添加后支持多孩切换：日历按当前孩子的学段自动过滤，区县用于政策与生活服务的本地化提示（后续支持随账号跨设备同步）。</div>
       </div>
-      <div class="me-card">
+      <div id="me-recent" class="recent-strip" hidden></div>
+  <div class="me-card">
         <h4>我的提醒 <span class="me-count" id="me-alert-count"></span></h4>
         <div id="me-alerts"></div>
         <div class="cal-tools" style="margin-top:12px">

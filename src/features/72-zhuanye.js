@@ -64,15 +64,18 @@ function zymRender(){
   var cnt = document.getElementById('zym-count');
   if(cnt) cnt.textContent = '命中 ' + ZYM.view.length + ' / ' + ZYM.all.length + ' 个专业（按开设校数排序）';
   var grid = document.getElementById('zym-grid'); if(!grid) return;
-  grid.innerHTML = ZYM.view.slice(0, 60).map(function(x){
+  /* v1.19：首屏 30 + 加载更多（原一次性 60 条列表过长） */
+  ZYM.shown = ZYM.shown || 30;
+  grid.innerHTML = ZYM.view.slice(0, ZYM.shown).map(function(x){
     var wl = (x.wmin !== null) ? ' 最新投档 ' + x.wmin + '–' + x.wmax : '';
     return '<article class="school-card"><div class="sc-top"><span class="sc-badge">' + x.n + ' 校开设</span>' + (x.c ? '<span class="sc-badge" style="background:var(--paper2);color:var(--muted);font-weight:400">' + esc(x.c) + '</span>' : '') + '<span class="sc-qu">' + esc(x.m.charAt(0)) + '</span></div>'
       + '<h4>' + esc(x.m) + '</h4>'
       + '<p>' + esc('代表校：' + x.top.map(function(s){ return s.name; }).join('、')) + '</p>'
       + '<p class="mono" style="font-size:12px;color:var(--muted)">' + wl + '</p>'
       + '<div class="sc-actions"><button class="mini-btn" onclick="zymOpen(\'' + esc(x.m) + '\')">查看开设院校 →</button></div></article>';
-  }).join('') + (ZYM.view.length > 60 ? '<div class="cmp-empty">仅显示前 60 个——请用搜索或字母索引缩小范围。</div>' : '');
+  }).join('') + (ZYM.view.length > ZYM.shown ? '<div class="cmp-note" style="text-align:center;padding:14px 0"><button class="btn-main" onclick="zymMore()">加载更多（已显示 ' + Math.min(ZYM.shown, ZYM.view.length) + ' / ' + ZYM.view.length + '）</button></div>' : (ZYM.view.length > 60 ? '<div class="cmp-empty">命中较多——请用搜索或字母索引缩小范围。</div>' : ''));
 }
+function zymMore(){ ZYM.shown += 30; zymRender(); }
 function zymCat(c){
   ZYM.cat = c || '';
   document.querySelectorAll('#zym-cats .ff').forEach(function(b){

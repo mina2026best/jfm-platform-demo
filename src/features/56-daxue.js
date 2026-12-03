@@ -253,14 +253,14 @@ function dxRender(){
   }
   dxFavRenderBar(); dxCmpRenderPanel();
   /* v1.16：首屏 20 张 + 加载更多（控制页面长度，129 全量数据保留在内存） */
-  DX.shown = Math.min(DX.shown || 20, list.length);
+  DX.shown = Math.min(DX.shown || 12, list.length);   // v1.19：首屏 12 张（卡片含五年投档线图，20 张首屏过长）
   var shownList = list.slice(0, DX.shown);
   grid.innerHTML = shownList.map(dxCard).join('')
     + (list.length > DX.shown
         ? '<div class="cmp-note" style="text-align:center;padding:16px 0"><button class="btn-main" onclick="dxMore()">加载更多（已显示 ' + DX.shown + ' / ' + list.length + '）</button></div>'
         : (DX.shown > 20 ? '<div class="cmp-note" style="text-align:center">已显示全部 ' + list.length + ' 所</div>' : ''));
 }
-DX.shown = 20;
+DX.shown = 12;
 function dxMore(){
   DX.shown += 30;
   dxRender();
@@ -278,7 +278,7 @@ function dxBind(){
     tier.querySelectorAll('.ff').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     DX.tier = b.dataset.dxt;
-    DX.shown = 20;
+    DX.shown = 12;
     dxRender();
   });
   var cat = document.getElementById('dx-cat');
@@ -288,7 +288,7 @@ function dxBind(){
     cat.querySelectorAll('.ff').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     DX.cat = b.dataset.dxc;
-    DX.shown = 20;
+    DX.shown = 12;
     dxRender();
   });
   var zgrRow = document.getElementById('dx-zgr');
@@ -298,7 +298,7 @@ function dxBind(){
     zgrRow.querySelectorAll('.ff').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     DX.zgr = b.dataset.dxz || '';
-    DX.shown = 20;
+    DX.shown = 12;
     dxRender();
   });
   var q = document.getElementById('dx-q');

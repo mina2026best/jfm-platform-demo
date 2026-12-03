@@ -824,6 +824,21 @@ def main():
     with open(os.path.join(OUT_DIR, "404.html"), "w", encoding="utf-8") as f:
         f.write(nf)
 
+    # ---------- v1.19：今日小贴士（构建期注入，按日期确定性轮换，来源标词典） ----------
+    def build_today_tip(tpl_src):
+        import datetime as _tipdt
+        pairs = re.findall(r'<dt data-tg="([^"]+)">([^<]+)</dt><dd>([^<]+)</dd>', tpl_src)
+        if not pairs:
+            return ''
+        idx = _tipdt.date.today().toordinal() % len(pairs)
+        cat, term, defi = pairs[idx]
+        _esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        return ('<div class="tip-strip" role="note">'
+                '<span class="tip-k">今日多懂一点</span>'
+                '<span><b>' + _esc(term) + '</b> — ' + _esc(defi) + '</span>'
+                '<a href="policy.html">词典全部 ' + str(len(pairs)) + ' 条 ↗</a>'
+                '<span class="tip-k">每日轮换</span></div>')
+
     for pg in PAGES:
         if pg["file"] == "sitemap.html":
             # v0.82：分组目录式站点地图（替代遗留旧版）
@@ -855,7 +870,7 @@ def main():
                        '<p class="sec-desc">全部页面按用途分组；各版块内的具体内容（每条政策、每所学校、每篇资讯）从对应列表页进入。</p>'
                        '<div class="sm-grid">' + ghtml + '</div></div>')
             out = build_page(pg, tpl, secs, css, js)
-            out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261112f" />')
+            out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203a" />')
             page_js_tags = js_tags
             if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
                 page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags
@@ -874,11 +889,15 @@ def main():
             total += len(out)
             continue
         out = build_page(pg, tpl, secs, css, js)
-        out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261112f" />')
+        out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203a" />')
         page_js_tags = js_tags
         if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
             page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags
         out = out.replace("<script>//__BUILD_JS__</script>", page_js_tags)
+        if pg["file"] == "index.html":
+            _tip = build_today_tip(tpl)
+            if _tip:
+                out = out.replace('<div id="today-tip" hidden></div>', '<div id="today-tip">' + _tip + '</div>')
         if "/*__BUILD_CSS__*/" in out or "//__BUILD_JS__" in out:
             sys.exit(f"[build] 占位符未替换干净：{pg['file']}")
         path = os.path.join(OUT_DIR, pg["file"])

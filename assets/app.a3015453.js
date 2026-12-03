@@ -177,17 +177,35 @@ function filterSchools(kind){
   });
   applySchoolFilters();
 }
+/* v1.19：总览页 90 校全量在 DOM，首屏 20 + 加载更多（降页长不减模块） */
+var SCHOOLS_SHOWN = 20;
+function schoolsMore(){ SCHOOLS_SHOWN += 30; applySchoolFilters(); }
 function applySchoolFilters(){
   var g = document.getElementById('school-grid'); if(!g) return;
-  var n = 0;
+  var n = 0, total = 0;
   g.querySelectorAll('.school-card').forEach(function(card){
     var okN = schoolFilter === 'all' || (card.getAttribute('data-nature') || '') === schoolFilter;
     var okQ = schoolRegion === 'all' || (card.getAttribute('data-qu') || '') === schoolRegion;
     var okS = schoolStage === 'all' || (card.getAttribute('data-stage') || '') === schoolStage;
     var show = okN && okQ && okS;
-    card.style.display = show ? '' : 'none';
-    if(show) n++;
+    if(show){
+      total++;
+      card.style.display = (total <= SCHOOLS_SHOWN) ? '' : 'none';
+      if(total <= SCHOOLS_SHOWN) n++;
+    } else {
+      card.style.display = 'none';
+    }
   });
+  var more = document.getElementById('sc-more');
+  if(total > n){
+    if(!more){
+      more = document.createElement('div');
+      more.id = 'sc-more'; more.className = 'cmp-note';
+      more.style.textAlign = 'center'; more.style.padding = '14px 0';
+      g.appendChild(more);
+    }
+    more.innerHTML = '<button class="btn-main" onclick="schoolsMore()">再看更多（已显示 ' + n + ' / ' + total + ' 所）</button>';
+  } else if(more){ more.remove(); }
   var emptyEl = document.getElementById('sc-empty');
   if(n === 0){
     if(!emptyEl){
@@ -1241,7 +1259,7 @@ function fundCalc(){
   box.innerHTML='<div class="fund-out"><b>'+st+'阶段参照：</b>'+ref+cmp+'<br/><br/>'+dataBadge('cifr')+'<br/><span style="font-size:12px;color:var(--muted)">风险提示：本工具仅提供公开调查数据的参照对照，不推荐任何金融/保险产品；教育金规划请以家庭整体现金流为前提。</span></div>';
 }
 function bootV3(){
-  initSelects(); renderSchools(); initStageFilters(); renderStagePages(); renderQuGuide(); renderProblems(); migrateProfile(); renderKids(); kidNote(); applyKidFilter(); renderKidBar(); restoreAlerts(); renderMeFav(); renderWatch(); renderMeStats(); renderCountdown(); mountArt(); renderHotRank(); renderNews(); renderQuickNews(); renderLearn(); initAnnBar(); initSearchShortcut(); initScrollSpy(); initReveal(); initFsToggle(); initTheme(); initPageUI(); initKbdHelp(); initDialogFocusTrap(); renderPath('普高统招（联招）'); renderDataSources(); initDao(); bootPageRoute(); initStageDeepLink(); dxInit(); gzInit(); yhRender(); pqRender(); ljRender(); mapRender(); dgRender(); kbRender();
+  initSelects(); renderSchools(); initStageFilters(); renderStagePages(); renderQuGuide(); renderProblems(); migrateProfile(); renderKids(); kidNote(); applyKidFilter(); renderKidBar(); restoreAlerts(); renderMeFav(); renderWatch(); renderMeStats(); renderCountdown(); mountArt(); renderHotRank(); renderNews(); renderQuickNews(); renderLearn(); initAnnBar(); initSearchShortcut(); initScrollSpy(); initReveal(); initFsToggle(); initTheme(); initPageUI(); initKbdHelp(); initDialogFocusTrap(); renderPath('普高统招（联招）'); renderDataSources(); initDao(); bootPageRoute(); initStageDeepLink(); jfmRecordRecent(); jfmRenderRecent('recent-strip'); jfmRenderRecent('me-recent'); initCountUp(); dxInit(); gzInit(); yhRender(); pqRender(); ljRender(); mapRender(); dgRender(); kbRender();
   var mb = document.getElementById('me-beans'), bv = document.getElementById('beans-val');
   if(mb && bv) mb.textContent = bv.textContent;
 }
@@ -1798,6 +1816,41 @@ function renderMeStats(){
 }
 
 
+/* ---------- v1.19：信任数字滚动（一次性 700ms，reduced-motion 全退化） ---------- */
+function initCountUp(){
+  var els = Array.prototype.slice.call(document.querySelectorAll('.t-num'));
+  if(!els.length) return;
+  var reduce = false;
+  try{ reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      io.unobserve(en.target);
+      var el = en.target, txt = el.textContent;
+      var m = txt.match(/^([\d,\.]+)/);
+      if(!m) return;
+      var raw = m[1], suffix = txt.slice(raw.length);
+      var target = parseFloat(raw.replace(/,/g, ''));
+      if(isNaN(target) || target <= 0) return;
+      var dec = raw.indexOf('.') >= 0 ? raw.split('.')[1].length : 0;
+      var t0 = null, dur = 700;
+      function step(ts){
+        if(t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var v = target * eased;
+        var s = dec ? v.toFixed(dec) : (target >= 1000 ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
+        el.textContent = s + suffix;
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .4 });
+  els.forEach(function(el){ io.observe(el); });
+}
+
+
 /* ---------- v1.16：页内锚点自动展开所在 details（折叠区导航体验） ---------- */
 (function(){
   function openTarget(t){ var dd = t.closest('details'); if(dd && !dd.open) dd.open = true; }
@@ -1879,6 +1932,32 @@ function initPageUI(){
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+}
+
+/* ---------- v1.19：最近看过（本机记忆，零后端，降二次进入成本） ---------- */
+function jfmRecordRecent(){
+  try{
+    var key = (location.pathname.split('/').pop() || 'index.html');
+    if(key.indexOf('.html') < 0) return;
+    var t = (document.title || '').replace(/\s*[·｜].*$/, '').trim() || key;
+    var L = JSON.parse(localStorage.getItem('jfm_recent') || '[]');
+    if(!Array.isArray(L)) L = [];
+    L = L.filter(function(x){ return x && x.k !== key; });
+    L.unshift({ k: key, t: t, ts: Date.now() });
+    localStorage.setItem('jfm_recent', JSON.stringify(L.slice(0, 6)));
+  }catch(e){}
+}
+function jfmRenderRecent(elId){
+  var box = document.getElementById(elId); if(!box) return;
+  var here = (location.pathname.split('/').pop() || 'index.html');
+  var L = [];
+  try{ L = JSON.parse(localStorage.getItem('jfm_recent') || '[]'); }catch(e){}
+  L = (L || []).filter(function(x){ return x && x.k && x.k !== here && x.k.indexOf('.html') > 0; });
+  if(!L.length){ box.hidden = true; return; }
+  box.innerHTML = '<span class="rs-t">接着上次看：</span>' + L.slice(0, 3).map(function(x){
+    return '<a class="rs-chip" href="' + esc(x.k) + '">' + esc(x.t) + '</a>';}).join('')
+    + '<span class="rs-note">保存在本机</span>';
+  box.hidden = false;
 }
 
 /* ---------- v0.62：学段深链 ----------
@@ -2851,6 +2930,8 @@ function filterTerms(cat){
   applyTermFilter();
 }
 function applyTermFilter(){
+  var fold = document.getElementById('term-fold');          // v1.19：词典折叠后，搜索/筛选自动展开
+  if(fold && !fold.open && ((document.getElementById('term-q') || {}).value || document.querySelector('#term-filter .ff.on') && document.querySelector('#term-filter .ff.on').dataset.tf !== 'all')) fold.open = true;
   var qEl = document.getElementById('term-q');
   var q = qEl ? qEl.value.trim().toLowerCase() : '';
   var cat = 'all';
@@ -4310,14 +4391,14 @@ function dxRender(){
   }
   dxFavRenderBar(); dxCmpRenderPanel();
   /* v1.16：首屏 20 张 + 加载更多（控制页面长度，129 全量数据保留在内存） */
-  DX.shown = Math.min(DX.shown || 20, list.length);
+  DX.shown = Math.min(DX.shown || 12, list.length);   // v1.19：首屏 12 张（卡片含五年投档线图，20 张首屏过长）
   var shownList = list.slice(0, DX.shown);
   grid.innerHTML = shownList.map(dxCard).join('')
     + (list.length > DX.shown
         ? '<div class="cmp-note" style="text-align:center;padding:16px 0"><button class="btn-main" onclick="dxMore()">加载更多（已显示 ' + DX.shown + ' / ' + list.length + '）</button></div>'
         : (DX.shown > 20 ? '<div class="cmp-note" style="text-align:center">已显示全部 ' + list.length + ' 所</div>' : ''));
 }
-DX.shown = 20;
+DX.shown = 12;
 function dxMore(){
   DX.shown += 30;
   dxRender();
@@ -4335,7 +4416,7 @@ function dxBind(){
     tier.querySelectorAll('.ff').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     DX.tier = b.dataset.dxt;
-    DX.shown = 20;
+    DX.shown = 12;
     dxRender();
   });
   var cat = document.getElementById('dx-cat');
@@ -4345,7 +4426,7 @@ function dxBind(){
     cat.querySelectorAll('.ff').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     DX.cat = b.dataset.dxc;
-    DX.shown = 20;
+    DX.shown = 12;
     dxRender();
   });
   var zgrRow = document.getElementById('dx-zgr');
@@ -4355,7 +4436,7 @@ function dxBind(){
     zgrRow.querySelectorAll('.ff').forEach(function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     DX.zgr = b.dataset.dxz || '';
-    DX.shown = 20;
+    DX.shown = 12;
     dxRender();
   });
   var q = document.getElementById('dx-q');
@@ -5199,15 +5280,18 @@ function zymRender(){
   var cnt = document.getElementById('zym-count');
   if(cnt) cnt.textContent = '命中 ' + ZYM.view.length + ' / ' + ZYM.all.length + ' 个专业（按开设校数排序）';
   var grid = document.getElementById('zym-grid'); if(!grid) return;
-  grid.innerHTML = ZYM.view.slice(0, 60).map(function(x){
+  /* v1.19：首屏 30 + 加载更多（原一次性 60 条列表过长） */
+  ZYM.shown = ZYM.shown || 30;
+  grid.innerHTML = ZYM.view.slice(0, ZYM.shown).map(function(x){
     var wl = (x.wmin !== null) ? ' 最新投档 ' + x.wmin + '–' + x.wmax : '';
     return '<article class="school-card"><div class="sc-top"><span class="sc-badge">' + x.n + ' 校开设</span>' + (x.c ? '<span class="sc-badge" style="background:var(--paper2);color:var(--muted);font-weight:400">' + esc(x.c) + '</span>' : '') + '<span class="sc-qu">' + esc(x.m.charAt(0)) + '</span></div>'
       + '<h4>' + esc(x.m) + '</h4>'
       + '<p>' + esc('代表校：' + x.top.map(function(s){ return s.name; }).join('、')) + '</p>'
       + '<p class="mono" style="font-size:12px;color:var(--muted)">' + wl + '</p>'
       + '<div class="sc-actions"><button class="mini-btn" onclick="zymOpen(\'' + esc(x.m) + '\')">查看开设院校 →</button></div></article>';
-  }).join('') + (ZYM.view.length > 60 ? '<div class="cmp-empty">仅显示前 60 个——请用搜索或字母索引缩小范围。</div>' : '');
+  }).join('') + (ZYM.view.length > ZYM.shown ? '<div class="cmp-note" style="text-align:center;padding:14px 0"><button class="btn-main" onclick="zymMore()">加载更多（已显示 ' + Math.min(ZYM.shown, ZYM.view.length) + ' / ' + ZYM.view.length + '）</button></div>' : (ZYM.view.length > 60 ? '<div class="cmp-empty">命中较多——请用搜索或字母索引缩小范围。</div>' : ''));
 }
+function zymMore(){ ZYM.shown += 30; zymRender(); }
 function zymCat(c){
   ZYM.cat = c || '';
   document.querySelectorAll('#zym-cats .ff').forEach(function(b){

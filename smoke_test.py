@@ -26,6 +26,7 @@ CHECKS = {
                        ("#dao-zheng b", 1, "区划提醒卡"), ("#hot-rank a", 3, "热门榜条目"),
                        (".toc-grid a", 9, "册页目录条目"), (".toc-head h3", 1, "册页目录标题"),
                        (".stage-doors .sd", 3, "三场景关口卡（小升初/初升高/大学与专业选报）"),
+                       ("#today-tip .tip-strip", 1, "今日多懂一点（v1.19 每日轮换）"),
                        ("#stage-chips a", 4, "首屏按学段直达胶囊"),
                        ("#home-top .entries .entry", 3, "首屏尾部下移后的三个任务入口"),
                        ("#home-top #hot-rank .hot-item, #home-top #hot-rank a", 3, "首屏尾部下移后的要闻榜")],
@@ -37,7 +38,8 @@ CHECKS = {
                        (".news-filter .ff", 6, "分类筛选按钮")],
     "about.html":     [(".toc-grid a", 9, "册页目录条目（关于页）")],
     "data-sources.html": [("#ds-table tr", 3, "数据来源表行")],
-    "schools.html":   [("#school-grid .school-card", 90, "学校卡片（v1.16 后 90 校全量直出）"), ("#school-grid .sc-art img", 90, "学校照片"),
+    "schools.html":   [("#school-grid .school-card", 90, "学校卡片（90 校在 DOM，首屏 20）"), ("#school-grid .sc-art img", 90, "学校照片"),
+                       ("#sc-more .btn-main", 1, "分批「再看更多」按钮（v1.19）"),
                        ("#sch-subnav .sn-chip", 6, "档案库分区导航")],
     # v0.99：档案库拆页后的 5 个主题页（每页断言其正文容器真的被 JS 填满）
     "schools-liangjiang.html":  [("#lj-guide .lj-card, #lj-guide *", 10, "两江专题内容"), ("#sch-subnav .sn-chip", 6, "分区导航")],
@@ -57,6 +59,55 @@ DEEPLINK = [
     ("wiki.html", "#高考", "#wiki details[open][data-cat='高考']", 1, 1, "百科学段深链：高考阶段自动展开"),
     ("wiki.html", "#高考", "#wiki details[open]", 1, 1, "百科学段深链：只展开命中的那一个阶段（默认展开的幼升小已收起）"),
 ]
+# v1.19：页面长度预算（像素）——「冗余下拉过长」的机器守卫。
+# 口径：http 下 headless Chrome 视口 1440x900 的 documentElement.scrollHeight。
+# 治理后设定预算 = 实测值 + 余量；超预算即失败，新增内容必须折叠/分批而不是无限变长。
+PAGE_BUDGET = {
+    "index.html": 9800,
+    "daxue.html": 7900,
+    "policy.html": 6700,
+    "daohang.html": 6400,
+    "calendar.html": 5700,
+    "schools-koubei.html": 5300,
+    "schools-gz.html": 5200,
+    "news.html": 5100,
+    "zhuanye.html": 5000,
+    "schools-cz.html": 4900,
+    "gaozhong.html": 4600,
+    "community.html": 4400,
+    "faq.html": 4200,
+    "forum.html": 3900,
+    "life.html": 3300,
+    "about.html": 3200,
+    "compare.html": 3200,
+    "me.html": 2900,
+    "problems.html": 2800,
+    "schools-guide.html": 2700,
+    "schools-xx.html": 2700,
+    "zy.html": 2700,
+    "schools.html": 4800,
+}
+
+LEN_PAGES = [
+    "index.html", "news.html", "calendar.html", "policy.html", "quiz.html", "problems.html",
+    "wiki.html", "faq.html", "schools.html", "schools-xx.html", "schools-cz.html", "schools-gz.html",
+    "schools-liangjiang.html", "schools-map.html", "schools-tier.html", "schools-koubei.html",
+    "schools-guide.html", "zy.html", "zhuanye.html", "daxue.html", "gaozhong.html", "compare.html",
+    "daohang.html", "forum.html", "community.html", "life.html", "beans.html", "me.html",
+    "plans.html", "biz.html", "data-sources.html", "search.html", "about.html", "contact.html", "sitemap.html",
+]
+
+LEN_PROBE = r'''
+<script>
+window.addEventListener('load', function(){
+  var de = document.documentElement;
+  var n = document.createElement('div');
+  n.textContent = 'LEN ' + JSON.stringify({h: de.scrollHeight, w: de.scrollWidth});
+  document.body.appendChild(n);
+});
+</script>
+'''
+
 MOBILE_PROBE = r'''
 <script>
 window.addEventListener('load', function(){
@@ -97,6 +148,7 @@ window.__errs = [];
 window.onerror = function(m, s, l, c){ window.__errs.push(String(m) + ' @' + l + ':' + c); };
 window.addEventListener('load', function(){
   var out = { errs: window.__errs.slice(0, 5), booted: !!window.__booted, counts: {} };
+  out.h = document.documentElement.scrollHeight;   // v1.19：页面长度预算采集
   var sel;
   try { sel = window.__SMOKE_SEL || []; } catch(e) { sel = []; }
   for (var i = 0; i < sel.length; i++) {
@@ -193,6 +245,25 @@ def cleanup_chrome():
 
 def main():
     pages_arg = sys.argv[1:]
+    if '--lengths' in pages_arg:
+        pages_arg = [p for p in pages_arg if p != '--lengths']
+        if not os.path.exists(CHROME):
+            print("[smoke] 未找到 Chrome，跳过长度测量"); return 0
+        port = free_port(); httpd = serve(port); time.sleep(0.5)
+        rows = []
+        for page in (pages_arg or LEN_PAGES):
+            r = render(port, page, [], probe=LEN_PROBE, width="1440,900", marker='LEN', timeout=60)
+            h = (r or {}).get('h')
+            rows.append((page, int(h) if h else 0))
+        httpd.shutdown()
+        cleanup_chrome()
+        rows.sort(key=lambda x: -x[1])
+        for p, h in rows:
+            budget = PAGE_BUDGET.get(p)
+            flag = ('  ⚠️ 超预算 %d' % budget) if budget and h > budget else ('  ✓ 预算内' if budget else '')
+            print(f"[length] {h:>7} px  {p}{flag}")
+        print(f"[length] 共测 {len(rows)} 页；预算内 {len([1 for p,h in rows if PAGE_BUDGET.get(p) and h<=PAGE_BUDGET[p]])}/{len([1 for p in rows if p in PAGE_BUDGET])}")
+        return 0
     pages = pages_arg or list(CHECKS.keys())
     if not os.path.exists(CHROME):
         print("[smoke] 未找到 Chrome，跳过渲染冒烟测试"); return 0
@@ -201,11 +272,16 @@ def main():
     for page in pages:
         specs = CHECKS.get(page, [])
         sel = [s for s, _, _ in specs]
-        r = render(port, page, sel)
+        # v1.19：与 PAGE_BUDGET 同一视口口径（1440x900），页面长度预算才可比
+        r = render(port, page, sel, width="1440,900")
         bad = list(r.get("errs") or [])
         if not r.get("booted"):
             bad.append("boot 未完成（window.__booted=false）")
         detail = []
+        h = r.get("h")
+        budget = PAGE_BUDGET.get(page)
+        if h and budget and int(h) > budget:
+            bad.append(f"页面长度 {int(h)}px 超预算 {budget}px（新增内容请折叠/分批，不要无限变长）")
         for spec in specs:
             s, minimum, label = spec[0], spec[1], spec[2]
             maximum = spec[3] if len(spec) > 3 else None      # 可选上限：用于「筛选后不该还有 N 条」这类断言

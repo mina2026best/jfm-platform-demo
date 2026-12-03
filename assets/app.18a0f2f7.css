@@ -1611,6 +1611,26 @@ html.theme-dark .toc-grid a>span:last-child{color:#9DAEC4}
 .sch-subnav a.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
 @media (max-width:640px){ .sch-subnav{gap:6px} .sch-subnav a{font-size:12.5px;padding:5px 10px} }
 
+/* ---------- v1.19：粘性与反疲劳 ---------- */
+/* 今日多懂一点（构建期注入，每日轮换，带来源） */
+.tip-strip{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line2);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13.5px;color:var(--ink2)}
+.tip-strip .tip-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--accent)}
+.tip-strip b{color:var(--navy);font-family:var(--serif);font-size:14.5px}
+.tip-strip a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+/* 最近看过（本机记忆） */
+.recent-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:13px}
+.recent-strip[hidden]{display:none}
+.rs-t{color:var(--muted)}
+.rs-chip{background:var(--paper);border:1px solid var(--line2);border-radius:99px;padding:5px 12px;color:var(--ink2);text-decoration:none;transition:border-color .2s,color .2s}
+.rs-chip:hover{border-color:var(--accent);color:var(--accent)}
+.rs-note{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+/* 图片呼吸感：横幅/封面/学校卡 hover 微放大（clamp 在容器内，reduced-motion 全退化） */
+@media (prefers-reduced-motion: no-preference){
+  .page-banner img,.ni-cover img,.sc-art img{transition:transform .45s cubic-bezier(.2,.6,.2,1)}
+  .page-banner:hover img,.ni-cover:hover img,.school-card:hover .sc-art img{transform:scale(1.035)}
+  .page-banner,.ni-cover,.sc-art{overflow:hidden}
+}
+
 
 /* ============ 32-forum ============ */
 /* ---------- v0.80 家长论坛 ---------- */

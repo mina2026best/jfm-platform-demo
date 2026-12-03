@@ -17,6 +17,32 @@ function initPageUI(){
   onScroll();
 }
 
+/* ---------- v1.19：最近看过（本机记忆，零后端，降二次进入成本） ---------- */
+function jfmRecordRecent(){
+  try{
+    var key = (location.pathname.split('/').pop() || 'index.html');
+    if(key.indexOf('.html') < 0) return;
+    var t = (document.title || '').replace(/\s*[·｜].*$/, '').trim() || key;
+    var L = JSON.parse(localStorage.getItem('jfm_recent') || '[]');
+    if(!Array.isArray(L)) L = [];
+    L = L.filter(function(x){ return x && x.k !== key; });
+    L.unshift({ k: key, t: t, ts: Date.now() });
+    localStorage.setItem('jfm_recent', JSON.stringify(L.slice(0, 6)));
+  }catch(e){}
+}
+function jfmRenderRecent(elId){
+  var box = document.getElementById(elId); if(!box) return;
+  var here = (location.pathname.split('/').pop() || 'index.html');
+  var L = [];
+  try{ L = JSON.parse(localStorage.getItem('jfm_recent') || '[]'); }catch(e){}
+  L = (L || []).filter(function(x){ return x && x.k && x.k !== here && x.k.indexOf('.html') > 0; });
+  if(!L.length){ box.hidden = true; return; }
+  box.innerHTML = '<span class="rs-t">接着上次看：</span>' + L.slice(0, 3).map(function(x){
+    return '<a class="rs-chip" href="' + esc(x.k) + '">' + esc(x.t) + '</a>';}).join('')
+    + '<span class="rs-note">保存在本机</span>';
+  box.hidden = false;
+}
+
 /* ---------- v0.62：学段深链 ----------
    首页「按学段直达」把家长送到 wiki.html#初升高 / calendar.html#初升高 这类地址，
    但 details 不会因 hash 自动展开、日历也不会自动按学段过滤——这里做落地处理。 */

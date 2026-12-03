@@ -82,6 +82,41 @@ function renderMeStats(){
 }
 
 
+/* ---------- v1.19：信任数字滚动（一次性 700ms，reduced-motion 全退化） ---------- */
+function initCountUp(){
+  var els = Array.prototype.slice.call(document.querySelectorAll('.t-num'));
+  if(!els.length) return;
+  var reduce = false;
+  try{ reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      io.unobserve(en.target);
+      var el = en.target, txt = el.textContent;
+      var m = txt.match(/^([\d,\.]+)/);
+      if(!m) return;
+      var raw = m[1], suffix = txt.slice(raw.length);
+      var target = parseFloat(raw.replace(/,/g, ''));
+      if(isNaN(target) || target <= 0) return;
+      var dec = raw.indexOf('.') >= 0 ? raw.split('.')[1].length : 0;
+      var t0 = null, dur = 700;
+      function step(ts){
+        if(t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var v = target * eased;
+        var s = dec ? v.toFixed(dec) : (target >= 1000 ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
+        el.textContent = s + suffix;
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .4 });
+  els.forEach(function(el){ io.observe(el); });
+}
+
+
 /* ---------- v1.16：页内锚点自动展开所在 details（折叠区导航体验） ---------- */
 (function(){
   function openTarget(t){ var dd = t.closest('details'); if(dd && !dd.open) dd.open = true; }

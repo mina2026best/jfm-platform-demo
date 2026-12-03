@@ -870,7 +870,7 @@ def main():
                        '<p class="sec-desc">全部页面按用途分组；各版块内的具体内容（每条政策、每所学校、每篇资讯）从对应列表页进入。</p>'
                        '<div class="sm-grid">' + ghtml + '</div></div>')
             out = build_page(pg, tpl, secs, css, js)
-            out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203a" />')
+            out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203c" />')
             page_js_tags = js_tags
             if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
                 page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags
@@ -889,7 +889,7 @@ def main():
             total += len(out)
             continue
         out = build_page(pg, tpl, secs, css, js)
-        out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203a" />')
+        out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203c" />')
         page_js_tags = js_tags
         if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
             page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags

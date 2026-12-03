@@ -4358,15 +4358,6 @@ function dxBind(){
     DX.shown = 20;
     dxRender();
   });
-  var zgrRow = document.getElementById('dx-zgr');
-  if(zgrRow) zgrRow.addEventListener('click', function(e){
-    var b = e.target.closest('button[data-dxz]');
-    if(!b) return;
-    zgrRow.querySelectorAll('.ff').forEach(function(x){ x.classList.remove('on'); });
-    b.classList.add('on');
-    DX.zgr = b.dataset.dxz || '';
-    dxRender();
-  });
   var q = document.getElementById('dx-q');
   if(q){
     var t = null;

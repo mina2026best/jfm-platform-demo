@@ -9,6 +9,10 @@ import os, re, sys, hashlib, json, datetime, email.utils
 # v0.85：站点 URL 单源配置——切换正式域名时只改这一行（canonical/OG/JSON-LD/sitemap/robots 全站生效）
 import os as _os
 SITE_BASE = _os.environ.get('SITE_BASE', "https://mina2026best.github.io/jfm-platform-demo")
+
+# v1.19d：版本双源——ENHANCE_VER 供缓存参数，PAGE_VER 供页脚可见版本戳（用户可辨识当前所看版本，排查「没变化」）
+ENHANCE_VER = "20261203d"
+PAGE_VER = "v1.19d"
 _os.environ.setdefault('SITE_BASE', SITE_BASE)
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -870,7 +874,7 @@ def main():
                        '<p class="sec-desc">全部页面按用途分组；各版块内的具体内容（每条政策、每所学校、每篇资讯）从对应列表页进入。</p>'
                        '<div class="sm-grid">' + ghtml + '</div></div>')
             out = build_page(pg, tpl, secs, css, js)
-            out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203d" />')
+            out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v={ENHANCE_VER}" />')
             page_js_tags = js_tags
             if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
                 page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags
@@ -889,7 +893,7 @@ def main():
             total += len(out)
             continue
         out = build_page(pg, tpl, secs, css, js)
-        out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v=20261203d" />')
+        out = out.replace("<style>/*__BUILD_CSS__*/</style>", f'<link rel="stylesheet" href="assets/{css_file}" />\n<link rel="stylesheet" href="assets/enhance.css?v={ENHANCE_VER}" />')
         page_js_tags = js_tags
         if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
             page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags
@@ -898,6 +902,7 @@ def main():
             _tip = build_today_tip(tpl)
             if _tip:
                 out = out.replace('<div id="today-tip" hidden></div>', '<div id="today-tip">' + _tip + '</div>')
+        out = out.replace('<span id="page-ver" hidden></span>', f'页面版本 {PAGE_VER}')
         if "/*__BUILD_CSS__*/" in out or "//__BUILD_JS__" in out:
             sys.exit(f"[build] 占位符未替换干净：{pg['file']}")
         path = os.path.join(OUT_DIR, pg["file"])

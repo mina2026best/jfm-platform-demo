@@ -120,8 +120,16 @@ html.theme-dark .top{background:rgba(16,21,26,.97)}
 .search-panel{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 
 /* ---------- 4. 首屏 ---------- */
-.hero{background:var(--brand-band,#EDF5EF);border-bottom:1px solid var(--line);padding:56px 0 48px}
-.hero::before,.hero::after{display:none}
+/* v1.19d：首页首屏氛围图——晨光上学路从右侧淡入（真实 DOM 图层，与 pb-art 同机制），品牌色纱罩融合，文字区不受影响 */
+.hero{position:relative;background:var(--brand-band,#EDF5EF);border-bottom:1px solid var(--line);padding:56px 0 48px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:.9}
+.hero::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg, var(--brand-band,#EDF5EF) 0%, var(--brand-band,#EDF5EF) 34%, rgba(237,245,239,.55) 56%, rgba(237,245,239,.10) 78%, rgba(237,245,239,0) 100%)}
+html.theme-dark .hero::after{background:linear-gradient(90deg, var(--bg,#10151A) 0%, var(--bg,#10151A) 40%, rgba(16,21,26,.78) 62%, rgba(16,21,26,.24) 88%)}
+.hero .wrap{position:relative;z-index:1}
+@media (max-width:900px){
+  .hero-bg,.hero::after{display:none}
+}
 .hero-flex{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .hero-kicker{display:inline-flex;background:var(--accent-soft);color:var(--accent);
   border-radius:99px;padding:5px 16px;font-size:12.5px;letter-spacing:.08em;font-weight:500}
@@ -133,8 +141,13 @@ html.theme-dark .top{background:rgba(16,21,26,.97)}
 .guide{margin-top:36px;padding-top:18px;border-top:1px dotted var(--line2);
   color:var(--ink2);font-size:13px;max-width:680px;line-height:1.75}
 .guide b{color:var(--ink)}
-.hero-art{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+/* v1.19d：hero 实景卡去白框升级为纯图卡，hover 轻呼吸 */
+.hero-art{border:none;background:transparent;border-radius:16px;overflow:hidden;box-shadow:0 24px 52px rgba(14,124,102,.24)}
 .hero-art #hero-art-slot{display:block}
+@media (prefers-reduced-motion: no-preference){
+  .hero-art img{transition:transform .5s ease}
+  .hero-art:hover img{transform:scale(1.03)}
+}
 
 .trust{margin-top:44px;padding-top:28px;border-top:1px solid var(--line2);
   display:grid;grid-template-columns:repeat(4,1fr)}
@@ -240,7 +253,7 @@ details.todo summary:hover{color:var(--accent)}
 .cta-band{background:var(--accent-deep);border:none;border-radius:16px;color:#fff;
   position:relative;overflow:hidden}
 .cta-band .cb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.3;transition:transform .4s ease}
+  opacity:.5;transition:transform .4s ease}
 .cta-band .cb-inner{position:relative;z-index:1}
 html.theme-dark .cta-band{background:#14332C}
 .cta-band::before{display:none}

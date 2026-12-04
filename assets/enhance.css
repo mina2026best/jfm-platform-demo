@@ -670,3 +670,120 @@ html.theme-dark .mini-btn:not(.danger), html.theme-dark .btn-primary, html.theme
   .ff, .sn-chip, .mini-btn, .faq-item summary, .alert-btn{position:relative}
   .ff::after, .sn-chip::after, .mini-btn::after, .faq-item summary::after, .alert-btn::after{content:'';position:absolute;inset:-7px -5px}
 }
+
+/* ============================================================
+   v1.20 「花期志 · 深绿特刊」——全站视觉大改版
+   首屏：深绿杂志封面（晨光图全幅 + 墨绿纱罩 + 暖白文字 + 琥珀点缀）
+   子页：页头横幅统一深绿纱罩；页脚深绿收尾；入口卡电影化
+   约束：版式模块不减、实景照片不替换、内容零删改，纯视觉层
+   ============================================================ */
+:root{
+  --amber:#D98E32; --amber-2:#EAA94F; --amber-soft:#FDF3E3;
+  --deep:#0B3D33; --deep-2:#0E4A3E; --paper-warm:#F7F1E3;
+}
+::selection{background:rgba(217,142,50,.30)}
+#readBar{background:linear-gradient(90deg,var(--amber),var(--accent))}
+
+/* ---- 20.1 顶栏玻璃拟态 ---- */
+.top{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(10px) !important;-webkit-backdrop-filter:saturate(1.4) blur(10px) !important}
+html.theme-dark .top{background:rgba(16,21,26,.82)}
+.logo .dot::before,.logo .dot::after{background:var(--amber)}
+.logo .dot::after{box-shadow:0 0 0 3px var(--amber-soft)}
+.ann-bar{background:var(--deep)}
+.ann-bar .ab-tag{border-color:rgba(242,195,119,.55);color:#F2C377}
+
+/* ---- 20.2 首屏：深绿杂志封面 ---- */
+.hero{background:var(--deep);padding:64px 0 56px}
+.hero-bg{opacity:1}
+.hero::after{background:linear-gradient(92deg, rgba(11,61,49,.97) 0%, rgba(11,61,49,.93) 30%, rgba(11,61,49,.66) 54%, rgba(11,61,49,.20) 78%, rgba(11,61,49,.06) 100%)}
+.hero-kicker{background:rgba(217,142,50,.16);color:#F2C377;border:1px solid rgba(242,195,119,.35)}
+.hero-kicker .hk-mark{background:var(--amber)}
+.hero h1{color:var(--paper-warm) !important;font-size:clamp(28px,4.4vw,44px) !important;line-height:1.26 !important}
+.hero h1::after{content:"";display:block;width:64px;height:4px;margin-top:16px;border-radius:2px;
+  background:linear-gradient(90deg,#EAA94F,#D98E32)}
+.hero .sub{color:#E2EDE7;font-size:16px}
+.hero .trust,.hero .trust .t-item{background:none !important;box-shadow:none !important}
+.hero .sub b{color:#fff;border-bottom:2px solid rgba(234,169,79,.65)}
+.hero .cta-row .btn-primary{background:linear-gradient(135deg,#EAA94F,#D98E32);color:#241503;font-weight:600;
+  box-shadow:0 10px 26px -12px rgba(217,142,50,.6)}
+.hero .cta-row .btn-primary:hover{filter:brightness(1.06);color:#241503}
+.hero .cta-row .btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.5);color:var(--paper-warm)}
+.hero .cta-row .btn-ghost:hover{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
+.hero .cd-bar{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#D7E4DC}
+.hero .zy-quick{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.hero .zy-quick .zq-t{color:var(--paper-warm)}
+.hero .zy-quick input,.hero .zy-quick select{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:var(--paper-warm)}
+.hero .zy-quick input::placeholder{color:#9DB8AE}
+.hero .zy-quick .zq-btn{background:linear-gradient(135deg,#EAA94F,#D98E32);color:#241503;border:none;font-weight:600}
+.hero .zy-quick .zq-note{color:#B9CDC4}
+.hero .stage-chips .sc-lead{color:#8FAEA3}
+.hero .stage-chips a{color:#F2C377}
+.hero .guide{color:#B9CDC4;border-top-color:rgba(255,255,255,.16)}
+.hero .guide b{color:var(--paper-warm)}
+.hero .trust{border-top-color:rgba(255,255,255,.16)}
+.hero .trust .t-item + .t-item{border-left-color:rgba(255,255,255,.15)}
+.hero .trust .t-num{color:#F2C377}
+.hero .trust .t-label{color:#A9C2B7}
+.hero .trust{margin-top:52px}
+.hero .trust .t-label em{color:#8FAEA3}
+.hero-art{box-shadow:0 30px 70px -24px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.16);border-radius:18px}
+@media (max-width:900px){
+  /* 移动端：氛围图不再隐藏，改竖向深绿纱罩，实景卡置顶不变 */
+  .hero-bg{display:block}
+  .hero::after{background:linear-gradient(180deg, rgba(11,61,49,.90) 0%, rgba(11,61,49,.76) 42%, rgba(11,61,49,.94) 100%) !important}
+}
+@media (max-width:640px){
+  .hero{padding:44px 0 44px}
+  .hero .trust .t-item + .t-item{border-top:1px solid rgba(255,255,255,.16) !important}
+}
+
+/* ---- 20.3 区段标题：琥珀眉题 + 更大衬线 ---- */
+.sec-head .no{color:var(--amber)}
+.sec-head h2{font-size:23px;font-weight:700}
+
+/* ---- 20.4 入口卡电影化 ---- */
+.entries .entry{border-radius:14px}
+.entry-art{height:190px;position:relative}
+.entry-art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(11,61,49,0) 52%, rgba(11,61,49,.55) 100%)}
+.entries .no{color:var(--amber);font-weight:700}
+.entries .entry h3{font-size:19px}
+.entries .entry:hover{box-shadow:0 20px 44px -18px rgba(11,61,49,.5) !important;transform:translateY(-4px)}
+.entries .go{font-weight:600}
+.entries .entry:hover .go{color:var(--amber)}
+
+/* ---- 20.5 三关口：编号水印换琥珀 ---- */
+.stage-doors .sd::after{color:var(--amber);opacity:.24}
+
+/* ---- 20.6 日历与按钮 ---- */
+.cal .date{color:var(--amber)}
+.btn-primary,.btn-main{background:linear-gradient(135deg,#0F8A71,#0B6B57);box-shadow:0 8px 20px -10px rgba(14,124,102,.55)}
+.btn-primary:hover,.btn-main:hover{background:linear-gradient(135deg,#0A6552,#084F41);color:#fff}
+.cta-band .cb-btn-main{background:#F2C377;color:#241503}
+.cta-band .cb-btn-main:hover{background:#FFE3AD;color:#241503}
+
+/* ---- 20.7 子页页头横幅：深绿纱罩统一 ---- */
+.page-banner{background:var(--deep) !important;color:var(--paper-warm);border-color:rgba(11,61,49,.4)}
+html.theme-dark .page-banner{background:var(--deep) !important;border-color:var(--line)}
+.page-banner .pb-kicker{color:#F2C377 !important}
+.page-banner h2{color:var(--paper-warm) !important}
+.page-banner .pb-sub{color:#D7E4DC !important}
+.page-banner a{color:#F2C377}
+.page-banner a:hover{color:#FFE3AD}
+.page-banner::after{background:linear-gradient(92deg, rgba(11,61,49,.96) 0%, rgba(11,61,49,.88) 30%, rgba(11,61,49,.56) 58%, rgba(11,61,49,.12) 84%, rgba(11,61,49,.05) 100%)}
+html.theme-dark .page-banner::after{background:linear-gradient(92deg, rgba(11,61,49,.96) 0%, rgba(11,61,49,.88) 30%, rgba(11,61,49,.56) 58%, rgba(11,61,49,.12) 100%)}
+@media (max-width:860px){
+  .page-banner::after{background:linear-gradient(180deg, rgba(11,61,49,.94) 0%, rgba(11,61,49,.84) 48%, rgba(11,61,49,.55) 100%)}
+  html.theme-dark .page-banner::after{background:linear-gradient(180deg, rgba(11,61,49,.94) 0%, rgba(11,61,49,.84) 48%, rgba(11,61,49,.55) 100%)}
+}
+
+/* ---- 20.8 页脚深绿收尾 ---- */
+footer,.site-foot{background:var(--deep);border-top-color:#0A332B;color:#A8C3B8}
+footer h5,.site-foot h5{color:var(--paper-warm)}
+footer a,.site-foot a{color:#9FC4B6}
+footer a:hover,.site-foot a:hover{color:#F2C377}
+footer .brand-mean,.site-foot .brand-mean{color:#C9D8D0 !important}
+footer .data-version,.site-foot .data-version{color:#7FA294}
+footer .logo,.site-foot .logo{color:var(--paper-warm)}
+footer .legal,.site-foot .legal{color:#7FA294}
+footer .legal a,.site-foot .legal a{color:#9FC4B6}

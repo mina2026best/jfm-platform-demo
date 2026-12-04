@@ -7791,3 +7791,120 @@ After doing this, you may fix the identity used for this commit with:
    89365f84a..1d09e30cc  main -> main
 PUSH OK
 ===== 完成 2026-12-03 09:25:54 =====
+===== [0/4] 对齐线上 2026-12-04 13:45:05 =====
+===== [1/4] 抓取资讯 =====
+== 源抓取统计 ==
+  重庆市教育考试院: 76 条候选
+  重庆市教育委员会: 66 条候选
+  重庆招考网: 52 条候选
+  华龙网: 15 条候选
+  人民网重庆: 8 条候选
+  教育部: 68 条候选
+  上游新闻: 0 条候选
+  重庆市政府网: 3 条候选
+  重庆日报: 0 条候选
+  渝中区教委: 1 条候选
+  新华网重庆: 10 条候选
+  重庆大学新闻网: 29 条候选
+  中国教育在线: 68 条候选
+  华龙网教育: 6 条候选
+  中国教育新闻网: 234 条候选
+  重庆网络广播电视台: 5 条候选
+  大渝网: 0 条候选
+== 去重后新候选: 219 条（每源限 25） ==
+   · 2027年拟在渝招生普通高校招生专业（类）选考科目说明及要求 | https://www.cqksy.cn/web/article/2025-02/21/content_6474.html
+   · 要闻 重庆市2026年各类成人高校招生录取最低控制分数线 2026-11-11 | https://www.cqksy.cn/web/article/2026-11/11/content_7149.html
+   · 要闻 2027年重庆市高等职业教育分类考试专业技能测试考试说明 2026-11-11 | https://www.cqksy.cn/web/article/2026-11/11/content_7148.html
+   · 要闻 重庆市2026年下半年高等教育自学考试毕业申请办理有关事宜的公告 2026-11-09 | https://www.cqksy.cn/web/article/2026-11/09/content_7145.html
+   · 要闻 关于2026年下半年重庆市中小学教师资格考试（面试）考区设置的温馨提示 2026-11-03 | https://www.cqksy.cn/web/article/2026-11/03/content_7143.html
+   · 动态 严护考纪 温情相伴 ——忠县扎实做好10月高等教育自学考试组考工作 2026-10-28 | https://www.cqksy.cn/web/article/2026-10/28/content_7141.html
+   · 动态 从严从细促规范 全力以赴护平安 ——梁平顺利完成2026年成人高校招生全国统一考试和下半年高等教育 | https://www.cqksy.cn/web/article/2026-10/28/content_7139.html
+   · 动态 2026年成人高考忠县考区组考工作圆满结束 2026-10-26 | https://www.cqksy.cn/web/article/2026-10/26/content_7138.html
+   · 2027年重庆市高等职业教育分类考试专业技能测试考试说明 | https://www.cqksy.cn/web/article/2026-11/11/content_7148.html
+   · 2027年重庆市高等职业教育分类考试试卷结构及考试说明 | https://www.cqksy.cn/web/article/2026-09/29/content_7130.html
+   · 2024年拟在渝招生普通高校招生专业（类）选考科目要求说明 | https://www.cqksy.cn/web/article/2021-12/23/content_6794.html
+   · 重庆市普通高校艺术类本科招生专业与本市统考科类对应关系表（2027） | https://www.cqksy.cn/uploadFile/infopub/202609/2097960785686306816.pdf
+[ok] 新增发布 0 条；v2.0 门槛拦截 100 条；collected 累计 95 条
+[v2.3-dedupe] 近重复剔除 3 条
+[v2.0-filter] seed 剔除 24 条
+[build] src/data-news.js：113 条（种子 21 + 采集已审 92）
+===== [1.5/4] 八卦社每日整理 =====
+[auto] 种子 7 页：7694872958120502373, 7641052428171948451, 7628920200825556264, 7682991429920139363, 7698203458721788520, 7644783534401424678, 7665946298722180736
+Traceback (most recent call last):
+  File "/Users/agent/Documents/site/bagua_auto.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/agent/Documents/site/bagua_auto.py", line 121, in main
+    pages = run_node(CRAWL_JS, seeds)
+  File "/Users/agent/Documents/site/bagua_auto.py", line 60, in run_node
+    r = subprocess.run(['node', '-e', js] + urls, capture_output=True, text=True, timeout=timeout)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1970, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'node'
+[warn] 八卦社自动采集异常，继续管线
+[bagua] inbox 无新投递（通道 A/B 均空）
+===== [2/4] 重建站点 =====
+  · artmap 自动重生成 · 195 键
+[build] 多页构建 OK · 46 项 · 合计 832 KB
+  · CAL_NODES · 21 个节点
+  · PHOTO_DIM · 105 张
+  · assets/app.18a0f2f7.css · 125 KB
+  · assets/app.a3015453.js · 297 KB
+  · assets/data.304ff886.js · 234 KB
+  · index.html · 33 KB · sha256:250144dba101
+  · news.html · 32 KB · sha256:8f226bfff2bc
+  · calendar.html · 30 KB · sha256:3b1b5037c429
+  · policy.html · 38 KB · sha256:67e739c4ed1a
+  · quiz.html · 19 KB · sha256:5c1a1a6189a8
+  · schools.html · 25 KB · sha256:cdb8deaeaefa
+  · schools-xx.html · 19 KB · sha256:e2f5e794485f
+  · schools-cz.html · 19 KB · sha256:d593c47fe54a
+  · schools-gz.html · 19 KB · sha256:abbda4e02db2
+  · zhuanye.html · 21 KB · sha256:6d290ef98c98
+  · schools-liangjiang.html · 19 KB · sha256:b0cebd8427ba
+  · schools-map.html · 19 KB · sha256:de57ead4da20
+  · schools-tier.html · 24 KB · sha256:6d4d434cb280
+  · schools-koubei.html · 19 KB · sha256:1e3dbbfd476d
+  · schools-guide.html · 19 KB · sha256:8706a3f89af9
+  · compare.html · 20 KB · sha256:b7cd66bc1575
+  · zy.html · 29 KB · sha256:952dc01db52a
+  · daxue.html · 22 KB · sha256:e4277cd6186f
+  · xiaoxue.html · 19 KB · sha256:e25911f739ec
+  · chuzhong.html · 19 KB · sha256:7bbfb888e1db
+  · gaozhong.html · 20 KB · sha256:e2728c9c43b0
+  · forum.html · 20 KB · sha256:eb4ac828127c
+  · community.html · 21 KB · sha256:7e6b8394611f
+  · life.html · 22 KB · sha256:73a34e749245
+  · beans.html · 18 KB · sha256:e9a80a82aef9
+  · me.html · 22 KB · sha256:46d51e7e7ae4
+  · plans.html · 19 KB · sha256:077f90f7b862
+  · biz.html · 18 KB · sha256:22cb7416e368
+  · data-sources.html · 18 KB · sha256:30777cc4dbc7
+  · daohang.html · 18 KB · sha256:e4942738b37d
+  · about.html · 20 KB · sha256:b037dd47440a
+  · search.html · 18 KB · sha256:b97cd71c4815
+  · contact.html · 20 KB · sha256:9aadf9fac656
+  · wiki.html · 22 KB · sha256:d17ddf42a0d6
+  · problems.html · 18 KB · sha256:35ceb01fde34
+  · faq.html · 35 KB · sha256:4bd6f3959dc7
+  · sitemap.html · 18 KB · sha256:a8a477f6719b
+  · articles/ · 大学详情页 129 页
+  · qu/ · 区县专题页 11 页
+  · articles/ · 257 篇详情页（34 个旧文件已转为跳转）
+  · rss.xml · 30 条资讯
+[hygiene] ✓ served-root 干净
+[warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
+===== [3/4] 提交 =====

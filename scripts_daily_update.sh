@@ -23,7 +23,10 @@ if [ "${BEHIND:-0}" != "0" ]; then
   cp -r src/news/bagua_inbox "$KEEP/bagua_inbox" 2>/dev/null || true
   cp -r src/data/schools_inbox "$KEEP/schools_inbox" 2>/dev/null || true
   git branch -f "backup/pre-align-$(date +%Y%m%d%H%M)" HEAD 2>/dev/null || true
-  git reset --hard origin/main || { echo "ALIGN_FAILED"; exit 1; }
+  # 产物可随时重建、数据已入 $KEEP：直接丢弃改动与未跟踪文件后对齐
+  git diff --name-only -z | xargs -0 -r rm -f --
+  git ls-files -z --others --exclude-standard | xargs -0 -r rm -f --
+  git checkout -B main origin/main || { echo "ALIGN_FAILED"; exit 1; }
   cp "$KEEP/collected.json" src/news/collected.json 2>/dev/null || true
   cp "$KEEP/bagua.json" src/news/bagua.json 2>/dev/null || true
   cp "$KEEP/schools.json" src/data/schools.json 2>/dev/null || true
@@ -54,10 +57,30 @@ for i in 1 2 3 4 5; do
   R=$(git rev-parse origin/main 2>/dev/null); H=$(git rev-parse HEAD)
   if [ "$R" = "$H" ]; then echo "PUSH OK"; echo "===== 完成 $(date '+%F %T') ====="; exit 0; fi
   if echo "$OUT" | grep -q "rejected"; then
-    echo "[guard] 非快进被拒 → fetch + rebase（冲突即中止退出，防半途状态）"
-    git fetch origin -q && git rebase origin/main || { git rebase --abort 2>/dev/null; echo "REBASE_CONFLICT：需人工处理"; exit 1; }
+    echo "[guard] 非快进被拒 → 以 origin/main 为基线重建（备份分支保底，弃用 rebase）"
+    KEEP=$(mktemp /tmp/jfm-keep-XXXXXX) && rmdir "$KEEP" && mkdir -p "$KEEP"
+    cp src/news/collected.json "$KEEP/" 2>/dev/null || true
+    cp src/news/bagua.json "$KEEP/" 2>/dev/null || true
+    cp src/data/schools.json "$KEEP/" 2>/dev/null || true
+    cp src/data/school_photos.json "$KEEP/" 2>/dev/null || true
+    cp src/data/school_photo_credits.json "$KEEP/" 2>/dev/null || true
+    cp -r src/news/bagua_inbox "$KEEP/bagua_inbox" 2>/dev/null || true
+    cp -r src/data/schools_inbox "$KEEP/schools_inbox" 2>/dev/null || true
+    git branch -f "backup/guard-$(date +%Y%m%d%H%M)" HEAD 2>/dev/null || true
+    git fetch origin -q || true
+    git diff --name-only -z | xargs -0 -r rm -f --
+    git ls-files -z --others --exclude-standard | xargs -0 -r rm -f --
+    git checkout -B main origin/main || { echo "REBASE_CONFLICT：需人工处理（对齐失败，数据在 $KEEP）"; exit 1; }
+    cp "$KEEP/collected.json" src/news/collected.json 2>/dev/null || true
+    cp "$KEEP/bagua.json" src/news/bagua.json 2>/dev/null || true
+    cp "$KEEP/schools.json" src/data/schools.json 2>/dev/null || true
+    cp "$KEEP/school_photos.json" src/data/school_photos.json 2>/dev/null || true
+    cp "$KEEP/school_photo_credits.json" src/data/school_photo_credits.json 2>/dev/null || true
+    cp -R "$KEEP/bagua_inbox/." src/news/bagua_inbox/ 2>/dev/null || true
+    cp -R "$KEEP/schools_inbox/." src/data/schools_inbox/ 2>/dev/null || true
+    rm -rf "$KEEP"
     /usr/local/bin/python3 build.py || { echo "BUILD_FAILED"; exit 1; }
-    git add -A; git commit -m "rebase 后统一重建 $(date '+%F %T')" 2>/dev/null
+    git add -A; git commit -m "对齐后统一重建 $(date '+%F %T')" 2>/dev/null
     continue
   fi
   sleep 12

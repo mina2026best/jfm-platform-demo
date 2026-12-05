@@ -37,6 +37,20 @@ var NEWS_FEED = [
     "auto": true
   },
   {
+    "t": "12月高考热点：关注艺术类统考、特殊类型招生政策",
+    "url": "https://www.eol.cn/kaoshi/gaokao/gkzx/202612/t20261202_2801763.shtml",
+    "src": "中国教育在线",
+    "cat": "升学动态",
+    "sum": "寒气渐深，转眼又是一年将至。同学们在潜心耕耘之余，需关注以下内容。",
+    "stages": [
+      "高考志愿"
+    ],
+    "date": "2026-12-02",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "山西2027年高考最后一次补报名12月3日至4日进行",
     "url": "https://www.eol.cn/kaoshi/gaokao/gkzx/202612/t20261201_2801261.shtml",
     "src": "中国教育在线",
@@ -1410,4 +1424,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-04 18:46", "seed": 21, "collected": 93, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-05 12:19", "seed": 21, "collected": 94, "fetchedPending": 0};

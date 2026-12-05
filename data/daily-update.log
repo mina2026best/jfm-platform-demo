@@ -8046,3 +8046,145 @@ FileNotFoundError: [Errno 2] No such file or directory: 'node'
 [hygiene] ✓ served-root 干净
 [warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
 ===== [3/4] 提交 =====
+[main bbbffa255] 每日资讯自动更新 2026-12-04
+ Committer: aiagent <agent@minadeMac-mini.lan>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 439 files changed, 613 insertions(+), 439 deletions(-)
+ rename assets/{data.304ff886.js => data.90a9150a.js} (99%)
+===== [4/4] 推送 GitHub Pages =====
+fatal: unable to access 'https://github.com/mina2026best/jfm-platform-demo.git/': Recv failure: Operation timed out
+fatal: unable to access 'https://github.com/mina2026best/jfm-platform-demo.git/': Failed to connect to github.com port 443 after 75003 ms: Couldn't connect to server
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+PUSH_FAILED：本地 bbbffa255 未上线（线上 86f08f268）——查分叉或网络
+===== 失败 2026-12-04 18:50:31 =====
+===== [0/4] 对齐线上 2026-12-05 12:18:35 =====
+fatal: unable to access 'https://github.com/mina2026best/jfm-platform-demo.git/': Recv failure: Operation timed out
+[warn] fetch 失败（网络），按本地状态继续
+===== [1/4] 抓取资讯 =====
+== 源抓取统计 ==
+  重庆市教育考试院: 76 条候选
+  重庆市教育委员会: 66 条候选
+  重庆招考网: 52 条候选
+  人民网重庆: 7 条候选
+  新华网重庆: 10 条候选
+  中国教育在线: 68 条候选
+  上游新闻: 1 条候选
+  教育部: 68 条候选
+  重庆市政府网: 4 条候选
+  重庆日报: 0 条候选
+  华龙网: 13 条候选
+  渝中区教委: 1 条候选
+  重庆大学新闻网: 33 条候选
+  华龙网教育: 6 条候选
+  中国教育新闻网: 234 条候选
+  重庆网络广播电视台: 5 条候选
+  大渝网: 0 条候选
+== 去重后新候选: 215 条（每源限 25） ==
+   · 2027年拟在渝招生普通高校招生专业（类）选考科目说明及要求 | https://www.cqksy.cn/web/article/2025-02/21/content_6474.html
+   · 要闻 重庆市2026年各类成人高校招生录取最低控制分数线 2026-11-11 | https://www.cqksy.cn/web/article/2026-11/11/content_7149.html
+   · 要闻 2027年重庆市高等职业教育分类考试专业技能测试考试说明 2026-11-11 | https://www.cqksy.cn/web/article/2026-11/11/content_7148.html
+   · 要闻 重庆市2026年下半年高等教育自学考试毕业申请办理有关事宜的公告 2026-11-09 | https://www.cqksy.cn/web/article/2026-11/09/content_7145.html
+   · 要闻 关于2026年下半年重庆市中小学教师资格考试（面试）考区设置的温馨提示 2026-11-03 | https://www.cqksy.cn/web/article/2026-11/03/content_7143.html
+   · 动态 严护考纪 温情相伴 ——忠县扎实做好10月高等教育自学考试组考工作 2026-10-28 | https://www.cqksy.cn/web/article/2026-10/28/content_7141.html
+   · 动态 从严从细促规范 全力以赴护平安 ——梁平顺利完成2026年成人高校招生全国统一考试和下半年高等教育 | https://www.cqksy.cn/web/article/2026-10/28/content_7139.html
+   · 动态 2026年成人高考忠县考区组考工作圆满结束 2026-10-26 | https://www.cqksy.cn/web/article/2026-10/26/content_7138.html
+   · 2027年重庆市高等职业教育分类考试专业技能测试考试说明 | https://www.cqksy.cn/web/article/2026-11/11/content_7148.html
+   · 2027年重庆市高等职业教育分类考试试卷结构及考试说明 | https://www.cqksy.cn/web/article/2026-09/29/content_7130.html
+   · 2024年拟在渝招生普通高校招生专业（类）选考科目要求说明 | https://www.cqksy.cn/web/article/2021-12/23/content_6794.html
+   · 重庆市普通高校艺术类本科招生专业与本市统考科类对应关系表（2027） | https://www.cqksy.cn/uploadFile/infopub/202609/2097960785686306816.pdf
+[ok] 新增发布 1 条；v2.0 门槛拦截 99 条；collected 累计 97 条
+[v2.3-dedupe] 近重复剔除 3 条
+[v2.0-filter] seed 剔除 24 条
+[build] src/data-news.js：115 条（种子 21 + 采集已审 94）
+===== [1.5/4] 八卦社每日整理 =====
+[auto] 种子 7 页：7644783534401424678, 7665946298722180736, 7694872958120502373, 7641052428171948451, 7682991429920139363, 7698203458721788520, 7628920200825556264
+Traceback (most recent call last):
+  File "/Users/agent/Documents/site/bagua_auto.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/agent/Documents/site/bagua_auto.py", line 121, in main
+    pages = run_node(CRAWL_JS, seeds)
+  File "/Users/agent/Documents/site/bagua_auto.py", line 60, in run_node
+    r = subprocess.run(['node', '-e', js] + urls, capture_output=True, text=True, timeout=timeout)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1970, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'node'
+[warn] 八卦社自动采集异常，继续管线
+[bagua] inbox 无新投递（通道 A/B 均空）
+===== [2/4] 重建站点 =====
+  · artmap 自动重生成 · 195 键
+[build] 多页构建 OK · 46 项 · 合计 833 KB
+  · CAL_NODES · 21 个节点
+  · PHOTO_DIM · 105 张
+  · assets/app.18a0f2f7.css · 125 KB
+  · assets/app.a3015453.js · 297 KB
+  · assets/data.18175a96.js · 235 KB
+  · index.html · 33 KB · sha256:c887012db455
+  · news.html · 32 KB · sha256:62939713a6cc
+  · calendar.html · 30 KB · sha256:709a32eab32d
+  · policy.html · 38 KB · sha256:432f053197d6
+  · quiz.html · 19 KB · sha256:07afd2a6ed09
+  · schools.html · 25 KB · sha256:b67c30a8be37
+  · schools-xx.html · 19 KB · sha256:456742c858a2
+  · schools-cz.html · 19 KB · sha256:59421986b4df
+  · schools-gz.html · 19 KB · sha256:838cb1e653de
+  · zhuanye.html · 21 KB · sha256:80235f40de0a
+  · schools-liangjiang.html · 19 KB · sha256:4c9080ba6f7d
+  · schools-map.html · 19 KB · sha256:c37899e2cc76
+  · schools-tier.html · 24 KB · sha256:8c4492eb640b
+  · schools-koubei.html · 19 KB · sha256:c9d18c4c30c5
+  · schools-guide.html · 19 KB · sha256:2d7de0dc3a87
+  · compare.html · 20 KB · sha256:7d43c943452a
+  · zy.html · 29 KB · sha256:f6654af82fdc
+  · daxue.html · 22 KB · sha256:fabf73feea98
+  · xiaoxue.html · 19 KB · sha256:3df144ca2637
+  · chuzhong.html · 19 KB · sha256:4b61715915d0
+  · gaozhong.html · 20 KB · sha256:e941498267bf
+  · forum.html · 20 KB · sha256:8c775ec448d0
+  · community.html · 21 KB · sha256:1eebed340af9
+  · life.html · 22 KB · sha256:99175932cdad
+  · beans.html · 18 KB · sha256:e78992f6bbfc
+  · me.html · 22 KB · sha256:2382b13b1507
+  · plans.html · 19 KB · sha256:b2088a5f47ac
+  · biz.html · 18 KB · sha256:91ae82d96d86
+  · data-sources.html · 18 KB · sha256:88e7ac99bc37
+  · daohang.html · 18 KB · sha256:2e870d952b86
+  · about.html · 20 KB · sha256:0e90318e0e04
+  · search.html · 18 KB · sha256:0d23c0d2cbe0
+  · contact.html · 20 KB · sha256:30df773ea812
+  · wiki.html · 22 KB · sha256:639ca1d51af4
+  · problems.html · 18 KB · sha256:e7a9d00bac9f
+  · faq.html · 35 KB · sha256:7bd7ba9ad9a9
+  · sitemap.html · 18 KB · sha256:e324c2a01442
+  · articles/ · 大学详情页 129 页
+  · qu/ · 区县专题页 11 页
+  · articles/ · 257 篇详情页（34 个旧文件已转为跳转）
+  · rss.xml · 30 条资讯
+[hygiene] ✓ served-root 干净
+[warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
+===== [3/4] 提交 =====

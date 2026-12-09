@@ -9007,3 +9007,22 @@ FileNotFoundError: [Errno 2] No such file or directory: 'node'
 [hygiene] ✓ served-root 干净
 [warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
 ===== [3/4] 提交 =====
+[main 278a2b3d4] 每日资讯自动更新 2026-12-09
+ Committer: aiagent <agent@minadeMac-mini.lan>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 440 files changed, 1480 insertions(+), 1308 deletions(-)
+ rename assets/{data.6469afd9.js => data.560174e2.js} (99%)
+===== [4/4] 推送 GitHub Pages =====
+   4ca2cff32..278a2b3d4  main -> main
+PUSH OK
+===== 完成 2026-12-09 07:43:23 =====

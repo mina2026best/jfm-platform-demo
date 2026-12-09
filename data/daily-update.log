@@ -9145,3 +9145,140 @@ FileNotFoundError: [Errno 2] No such file or directory: 'node'
 [hygiene] ✓ served-root 干净
 [warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
 ===== [3/4] 提交 =====
+[main bfdef6b21] 每日资讯自动更新 2026-12-09
+ Committer: aiagent <agent@minadeMac-mini.lan>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 439 files changed, 594 insertions(+), 439 deletions(-)
+ rename assets/{data.3cc1a771.js => data.18f31970.js} (99%)
+===== [4/4] 推送 GitHub Pages =====
+fatal: unable to access 'https://github.com/mina2026best/jfm-platform-demo.git/': Failed to connect to github.com port 443 after 75018 ms: Couldn't connect to server
+   2c18d1069..bfdef6b21  main -> main
+PUSH OK
+===== 完成 2026-12-09 13:48:22 =====
+===== [0/4] 对齐线上 2026-12-10 07:42:05 =====
+===== [1/4] 抓取资讯 =====
+== 源抓取统计 ==
+  重庆招考网: 51 条候选
+  重庆市教育委员会: 70 条候选
+  重庆市教育考试院: 75 条候选
+  上游新闻: 1 条候选
+  教育部: 65 条候选
+  人民网重庆: 6 条候选
+  重庆市政府网: 7 条候选
+  中国教育在线: 65 条候选
+  新华网重庆: 10 条候选
+  重庆日报: 0 条候选
+  渝中区教委: 2 条候选
+  重庆大学新闻网: 35 条候选
+  重庆网络广播电视台: 5 条候选
+  华龙网: 7 条候选
+  中国教育新闻网: 209 条候选
+  大渝网: 0 条候选
+  华龙网教育: 6 条候选
+== 去重后新候选: 217 条（每源限 25） ==
+   · 伍平伟赴璧山考区巡查教师资格考试面试工作 2026-12-08 | https://www.cqzk.com.cn/SHKS/SHKS_news/2130275585960890368.html
+   · 重庆市2027年全国硕士研究生招生考试温馨提醒 2026-12-08 | https://www.cqzk.com.cn/YZYK/YZYK_news/2130273129520615424.html
+   · 重庆市2026年下半年全国大学英语四、六级 考试（笔试）温馨提示 2026-12-07 | https://www.cqzk.com.cn/SHKS/SHKS_news/2129828338328588288.html
+   · 重庆市2026年下半年中小学教师资格考试（面试）温馨提示 2026-11-26 | https://www.cqzk.com.cn/SHKS/SHKS_news/2125794858080243712.html
+   · 重庆市2026年高职分类考试成绩公布时间 2026-03-24 | https://www.cqzk.com.cn/announcement/2036397436177195008.html
+   · 2027年重庆市高等职业教育分类考试专业技能测试考... | https://www.cqzk.com.cn/PTGK/PTGK_news/2120375920848637952.html
+   · 2026年普通高校招生第七阶段（高职专科批）第二次... | https://www.cqzk.com.cn/PTGK/PTGK_news/2086290914155405312.html
+   · 2026—2027学年度第一学期普通高中学业水平合格性... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/2108026031468810240.html
+   · 2025-2026学年度第二学期普通高中学业水平合格性考... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/2035894402426839040.html
+   · 2025-2026学年度第一学期普通高中学业水平合格性考... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/1967473383513497600.html
+   · 关于2024-2025学年度第二学期普通高中学业水平合格... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/1907706935845158912.html
+   · 2023-2024学年度第二学期普通高中学业水平合格性考... | https://www.cqzk.com.cn/XYSPKS/XYSPKS_news/1773610690454487040.html
+[ok] 新增发布 0 条；v2.0 门槛拦截 100 条；collected 累计 99 条
+[v2.3-dedupe] 近重复剔除 3 条
+[v2.0-filter] seed 剔除 24 条
+[build] src/data-news.js：117 条（种子 21 + 采集已审 96）
+===== [1.5/4] 八卦社每日整理 =====
+[auto] 种子 7 页：7682991429920139363, 7694872958120502373, 7644783534401424678, 7628920200825556264, 7641052428171948451, 7698203458721788520, 7665946298722180736
+Traceback (most recent call last):
+  File "/Users/agent/Documents/site/bagua_auto.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/agent/Documents/site/bagua_auto.py", line 121, in main
+    pages = run_node(CRAWL_JS, seeds)
+  File "/Users/agent/Documents/site/bagua_auto.py", line 60, in run_node
+    r = subprocess.run(['node', '-e', js] + urls, capture_output=True, text=True, timeout=timeout)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1970, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'node'
+[warn] 八卦社自动采集异常，继续管线
+[bagua] inbox 无新投递（通道 A/B 均空）
+===== [2/4] 重建站点 =====
+  · artmap 自动重生成 · 195 键
+[build] 多页构建 OK · 46 项 · 合计 833 KB
+  · CAL_NODES · 21 个节点
+  · PHOTO_DIM · 105 张
+  · assets/app.18a0f2f7.css · 125 KB
+  · assets/app.a3015453.js · 297 KB
+  · assets/data.f5547ef7.js · 236 KB
+  · index.html · 33 KB · sha256:f523698c6daf
+  · news.html · 32 KB · sha256:61eb41240833
+  · calendar.html · 30 KB · sha256:08f38d94f601
+  · policy.html · 38 KB · sha256:3b1fe999746e
+  · quiz.html · 19 KB · sha256:dbd3e06e4940
+  · schools.html · 25 KB · sha256:a6443d3e7b26
+  · schools-xx.html · 19 KB · sha256:11bd69436e79
+  · schools-cz.html · 19 KB · sha256:815942302a02
+  · schools-gz.html · 19 KB · sha256:d04b84a242db
+  · zhuanye.html · 21 KB · sha256:7358d8b15f3e
+  · schools-liangjiang.html · 19 KB · sha256:180140314753
+  · schools-map.html · 19 KB · sha256:123bbbef0a29
+  · schools-tier.html · 24 KB · sha256:442f5bd10f35
+  · schools-koubei.html · 19 KB · sha256:852bdfd05292
+  · schools-guide.html · 19 KB · sha256:2c8a0837669f
+  · compare.html · 20 KB · sha256:fda5b0f6ee6e
+  · zy.html · 29 KB · sha256:f6ff15dbf781
+  · daxue.html · 22 KB · sha256:b3a336363bae
+  · xiaoxue.html · 19 KB · sha256:dcc57d00ead8
+  · chuzhong.html · 19 KB · sha256:ec865193dd1e
+  · gaozhong.html · 20 KB · sha256:34bb880764b6
+  · forum.html · 20 KB · sha256:17a63c8aa43b
+  · community.html · 21 KB · sha256:67fda6d1dea5
+  · life.html · 22 KB · sha256:24dfd46a27e6
+  · beans.html · 18 KB · sha256:ffcfea177b02
+  · me.html · 22 KB · sha256:1820df2e0c29
+  · plans.html · 19 KB · sha256:9bb968f44b8c
+  · biz.html · 19 KB · sha256:db7e83a62d34
+  · data-sources.html · 18 KB · sha256:7653d864e174
+  · daohang.html · 18 KB · sha256:be6cad2dcac6
+  · about.html · 20 KB · sha256:5d034bf4c7e5
+  · search.html · 18 KB · sha256:8fc368ff6f30
+  · contact.html · 20 KB · sha256:f1a20a67549e
+  · wiki.html · 22 KB · sha256:49b95634bdc2
+  · problems.html · 18 KB · sha256:eabbcd4d56e7
+  · faq.html · 35 KB · sha256:6c55ecac1f50
+  · sitemap.html · 19 KB · sha256:54a3e97d7c39
+  · articles/ · 大学详情页 129 页
+  · qu/ · 区县专题页 11 页
+  · articles/ · 257 篇详情页（34 个旧文件已转为跳转）
+  · rss.xml · 30 条资讯
+[hygiene] ✓ served-root 干净
+[warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
+===== [3/4] 提交 =====

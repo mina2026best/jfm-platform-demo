@@ -9026,3 +9026,122 @@ After doing this, you may fix the identity used for this commit with:
    4ca2cff32..278a2b3d4  main -> main
 PUSH OK
 ===== 完成 2026-12-09 07:43:23 =====
+===== [0/4] 对齐线上 2026-12-09 13:45:05 =====
+fatal: unable to access 'https://github.com/mina2026best/jfm-platform-demo.git/': Recv failure: Operation timed out
+[warn] fetch 失败（网络），按本地状态继续
+===== [1/4] 抓取资讯 =====
+== 源抓取统计 ==
+  重庆市教育委员会: 70 条候选
+  重庆招考网: 51 条候选
+  人民网重庆: 6 条候选
+  上游新闻: 0 条候选
+  重庆市教育考试院: 75 条候选
+  中国教育在线: 67 条候选
+  教育部: 65 条候选
+  华龙网: 8 条候选
+  重庆市政府网: 6 条候选
+  重庆日报: 0 条候选
+  新华网重庆: 10 条候选
+  渝中区教委: 2 条候选
+  重庆大学新闻网: 35 条候选
+  华龙网教育: 6 条候选
+  大渝网: 0 条候选
+  重庆网络广播电视台: 5 条候选
+  中国教育新闻网: 217 条候选
+== 去重后新候选: 217 条（每源限 25） ==
+   · 刘宴兵到重庆中医药学院调研 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202612/t20261205_16535897.html
+   · 第四届全国大学生职业规划大赛（重庆赛区）暨重庆市第十八届大学生职业规划大赛工作推进会召开 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202612/t20261204_16530886.html
+   · 市教委举办2026年重庆市本科高校教学管理能力提升培训班 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202612/t20261204_16530876.html
+   · 重庆市代表队在第十一届全国学生“学宪法 讲宪法”全国总决赛中斩获佳绩 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202612/t20261204_16530862.html
+   · 重庆市打造全国职业教育重镇大会在永川召开 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202612/t20261204_16530842.html
+   · 2026年大中小学国家安全教育一体化建设论坛在渝举行 | http://jw.cq.gov.cn/zwxx_209/bmdt/zhxx/202611/t20261126_16479052.html
+   · 重庆市教育委员会关于重庆市第八届大学生艺术展演活动获奖情况的公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16510144.html
+   · 重庆市教育委员会直属事业单位2026年第三季度公开遴选工作人员进入资格复审人员名单公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16508185.html
+   · 重庆市教育委员会直属事业单位2026年第三季度公开招聘工作人员进入资格复审人员名单公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261201_16508158.html
+   · 重庆市教育委员会等七部门关于开展2027年教育部重庆高等研究院校企联合人才培养和科研攻关项目申报工作的通 | http://jw.cq.gov.cn/zwxx_209/gggs/202611/t20261117_16425745.html
+   · 重庆市教育委员会关于全国学校美育名师工作室拟推荐名单的公示 | http://jw.cq.gov.cn/zwxx_209/gggs/202611/t20261112_16401572.html
+   · 重庆市教育委员会关于印发重庆市中小学教师学历提升行动方案（2026—2035年）的通知 | http://jw.cq.gov.cn/zwgk/zfxxgkml/zcwj/gfxwj/202611/t20261103_16346267
+[ok] 新增发布 1 条；v2.0 门槛拦截 99 条；collected 累计 99 条
+[v2.3-dedupe] 近重复剔除 3 条
+[v2.0-filter] seed 剔除 24 条
+[build] src/data-news.js：117 条（种子 21 + 采集已审 96）
+===== [1.5/4] 八卦社每日整理 =====
+[auto] 种子 7 页：7698203458721788520, 7694872958120502373, 7628920200825556264, 7644783534401424678, 7665946298722180736, 7641052428171948451, 7682991429920139363
+Traceback (most recent call last):
+  File "/Users/agent/Documents/site/bagua_auto.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/agent/Documents/site/bagua_auto.py", line 121, in main
+    pages = run_node(CRAWL_JS, seeds)
+  File "/Users/agent/Documents/site/bagua_auto.py", line 60, in run_node
+    r = subprocess.run(['node', '-e', js] + urls, capture_output=True, text=True, timeout=timeout)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1970, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'node'
+[warn] 八卦社自动采集异常，继续管线
+[bagua] inbox 无新投递（通道 A/B 均空）
+===== [2/4] 重建站点 =====
+  · artmap 自动重生成 · 195 键
+[build] 多页构建 OK · 46 项 · 合计 833 KB
+  · CAL_NODES · 21 个节点
+  · PHOTO_DIM · 105 张
+  · assets/app.18a0f2f7.css · 125 KB
+  · assets/app.a3015453.js · 297 KB
+  · assets/data.18f31970.js · 236 KB
+  · index.html · 33 KB · sha256:8355904d502a
+  · news.html · 32 KB · sha256:52a92ce633d1
+  · calendar.html · 30 KB · sha256:9adbe8a1028a
+  · policy.html · 38 KB · sha256:acd199a3d197
+  · quiz.html · 19 KB · sha256:8ec7ff99e6db
+  · schools.html · 25 KB · sha256:7656bb8160b1
+  · schools-xx.html · 19 KB · sha256:ac948b9c7bae
+  · schools-cz.html · 19 KB · sha256:ba8785846e0a
+  · schools-gz.html · 19 KB · sha256:9a932235c3db
+  · zhuanye.html · 21 KB · sha256:fdf5704919e3
+  · schools-liangjiang.html · 19 KB · sha256:89731af17383
+  · schools-map.html · 19 KB · sha256:32f523e2c6f7
+  · schools-tier.html · 24 KB · sha256:c15032947068
+  · schools-koubei.html · 19 KB · sha256:0e4f4c0c8468
+  · schools-guide.html · 19 KB · sha256:326acb08d2e5
+  · compare.html · 20 KB · sha256:6b76a20770d9
+  · zy.html · 29 KB · sha256:041b85350a78
+  · daxue.html · 22 KB · sha256:1f987c9b6972
+  · xiaoxue.html · 19 KB · sha256:b3d64f85bb88
+  · chuzhong.html · 19 KB · sha256:76b9962ace8c
+  · gaozhong.html · 20 KB · sha256:ce3a679f6bb6
+  · forum.html · 20 KB · sha256:8c9640d23616
+  · community.html · 21 KB · sha256:da9b4fdf428c
+  · life.html · 22 KB · sha256:943e241a19f9
+  · beans.html · 18 KB · sha256:b7c48109a44d
+  · me.html · 22 KB · sha256:dcf3717eb96c
+  · plans.html · 19 KB · sha256:3aa6aea5f368
+  · biz.html · 19 KB · sha256:6652de0fb4af
+  · data-sources.html · 18 KB · sha256:0aadec1b58a4
+  · daohang.html · 18 KB · sha256:6f914d639466
+  · about.html · 20 KB · sha256:b2fdff0bec32
+  · search.html · 18 KB · sha256:127b1cfc27df
+  · contact.html · 20 KB · sha256:ec7820463bca
+  · wiki.html · 22 KB · sha256:2a7d9eaf959b
+  · problems.html · 18 KB · sha256:aaa894f980f1
+  · faq.html · 35 KB · sha256:2c4e53e72b85
+  · sitemap.html · 19 KB · sha256:3c2d215297d4
+  · articles/ · 大学详情页 129 页
+  · qu/ · 区县专题页 11 页
+  · articles/ · 257 篇详情页（34 个旧文件已转为跳转）
+  · rss.xml · 30 条资讯
+[hygiene] ✓ served-root 干净
+[warn] 移动端可能横向溢出——人工复核 scripts/overflow_check.js
+===== [3/4] 提交 =====

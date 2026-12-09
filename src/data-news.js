@@ -13,6 +13,18 @@ var NEWS_FEED = [
     "auto": true
   },
   {
+    "t": "清华大学2027年“丘成桐数学英才班”招生简章",
+    "url": "https://www.eol.cn/kaoshi/gaokao/gxzx/202612/t20261208_2804640.shtml",
+    "src": "中国教育在线",
+    "cat": "升学动态",
+    "sum": "为全面贯彻党的教育方针，落实立德树人根本任务，充分发挥大师育人作用，加强数学人才培养工作，2027年清华大学继续开展“丘成桐数学英才班”招生(以下简称“英才班”)。“英才班”旨在选拔招收在数学学科领域具备突出天赋、浓厚兴趣、卓越潜能和坚定志向的优秀学生，为其提供一流的学术环境、顶尖的师资力量、个性化的培养方案和广阔的成长平台，培养他们成为数学领域的杰出人才。",
+    "stages": [],
+    "date": "2026-12-08",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "华中师范大学发布“禁犬令”：校内所有教学区、办公区、食堂、学生宿舍区及公共绿地等场所，全天候禁止携带犬只进入",
     "url": "https://www.cqnews.net/web/content_1578054435362590720.html",
     "src": "华龙网",
@@ -1436,4 +1448,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-09 13:33", "seed": 21, "collected": 95, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-09 13:46", "seed": 21, "collected": 96, "fetchedPending": 0};

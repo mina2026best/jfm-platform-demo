@@ -11,8 +11,8 @@ import os as _os
 SITE_BASE = _os.environ.get('SITE_BASE', "https://mina2026best.github.io/jfm-platform-demo")
 
 # v1.19d：版本双源——ENHANCE_VER 供缓存参数，PAGE_VER 供页脚可见版本戳（用户可辨识当前所看版本，排查「没变化」）
-ENHANCE_VER = "20261204a"
-PAGE_VER = "v1.20"
+ENHANCE_VER = "20261210a"
+PAGE_VER = "v1.21"
 _os.environ.setdefault('SITE_BASE', SITE_BASE)
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -687,7 +687,7 @@ def main():
         tpl = tpl.replace("__ZY_ALL__", "210")
     # v0.44：P| 政策条目映射（ARTMAP 运行时合并），供问题速查真链
     _pmap = {}
-    for _m in re.finditer(r'<div class="pol-item"[^>]*>\s*<h4><a class="art-t" href="articles/(article-policy-[a-z0-9]+\.html)">([^<]+)</a>', tpl):
+    for _m in re.finditer(r'<div class="pol-item"[^>]*>\s*<(?:h3|h4)><a class="art-t" href="articles/(article-policy-[a-z0-9]+\.html)">([^<]+)</a>', tpl):
         _pmap["P|" + _m.group(2).strip()] = _m.group(1)
     if _pmap:
         data_js += "\n;(function(){ if(typeof ARTMAP !== 'undefined'){ for(var k in " + json.dumps(_pmap, ensure_ascii=False) + "){ ARTMAP[k] = " + json.dumps(_pmap, ensure_ascii=False) + "[k]; } } })();"

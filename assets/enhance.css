@@ -787,3 +787,86 @@ footer .data-version,.site-foot .data-version{color:#7FA294}
 footer .logo,.site-foot .logo{color:var(--paper-warm)}
 footer .legal,.site-foot .legal{color:#7FA294}
 footer .legal a,.site-foot .legal a{color:#9FC4B6}
+
+/* ============================================================
+   v1.21 「系统性整改」——design-core-rules audit.mjs 全量清单驱动
+   证据：1440+390 双档审计；computed style 复核（footer li #5F6B7C
+   2.24:1、hero data-version 2.37:1、legal 11px 均实证）
+   ============================================================ */
+:root{ --amber-ink:#9A5B10; } /* on-light 琥珀深档：白底 5.4:1 */
+
+/* ---- 21.1 对比度修复（P0） ---- */
+footer .cols li,footer li{color:#A8C3B8}
+footer .legal,footer .legal a{color:#8FB3A4}
+footer time{color:#8FB3A4}
+.hero .data-version{color:#A9C2B7}
+.hero .data-version b{color:#C9D8D0}
+.hero .data-version a{color:#F2C377}
+.hero .guide{color:#D7E4DC}
+.hero .guide b{color:#fff}
+.hero .cd-bar a{color:#F2C377}
+.hero .cd-bar .cd-note{color:#B9CDC4}
+.sec-head .no,.entries .no,.cal .date{color:var(--amber-ink)}
+html.theme-dark .sec-head .no,html.theme-dark .entries .no,html.theme-dark .cal .date{color:var(--amber-2,#EAA94F)}
+
+/* ---- 21.2 字号下限 12px（smallText 96→≈0） ---- */
+.dao-list span,.dao-list i{font-size:12px}
+.kx-row .kx-meta,.tip-strip .tip-k{font-size:12px}
+.fstep .sla{font-size:12px}
+.hr-lead-meta,.hr-lead-tag,.fs-btn,.fs-lead,.data-version,.zq-note,.entries .no{font-size:12px}
+span.meta,.pol-item .meta{font-size:12px}
+footer .legal{font-size:14px}
+footer time{font-size:12px}
+.sd-line{font-size:14px}
+.sd-gap{font-size:13px}
+
+/* ---- 21.3 标题层级（h2→h4/h5 跳级修复，样式与旧 h4/h5 完全一致） ---- */
+.fstep h3{font-family:var(--sans);font-weight:600;font-size:15px;color:var(--ink);margin-bottom:8px}
+.pol-item h3{font-size:16px;color:var(--ink)}
+
+/* ---- 21.4 移动端细节 ---- */
+.hr-lead-title{line-height:1.5}
+@media (max-width:640px){
+  .top .wrap{padding-left:16px;padding-right:16px}
+}
+
+/* ---- 21.5 两级选择器对位补刀（app.css 高特异性规则压住单类修复） ---- */
+.zy-quick .zq-note{font-size:12px}
+.fs-ctl .fs-lead{font-size:12px}
+.dao-list a i{font-size:12px}
+.hot-rank .meta{font-size:12px}
+footer .cols p,footer p{color:#A8C3B8}
+div.plain{font-size:14px}
+.sf-hint{font-size:12px}
+.dx-notes>div{font-size:14px}
+.sd-gap{font-size:14px}
+.hr-lead-sum{font-size:14px}
+.dao-zheng p{font-size:14px}
+.dao-zheng a{font-size:13.5px}
+.pol-item .plain{font-size:14px}
+.sec-fold > summary .sf-hint{font-size:12px}
+.exp-time,.exp-stage{font-size:12px}
+.cal p{font-size:14px}
+span.cat{font-size:12px}
+@media (max-width:960px){body{padding-bottom:60px}}
+
+/* ---- 21.6 终批：faq/news/schools 组件小字 ---- */
+.faq-item summary .cat{font-size:12px}
+.ni-head{font-size:12px}
+button.ni-more{font-size:12px}
+.stage-tag{font-size:12px}
+.ni-sum{font-size:14px}
+.cmp-note{font-size:14px}
+.bg-banner{font-size:14px}
+.sc-qu{font-size:12px}
+.pq-st{font-size:12px}
+
+/* ---- 21.7 收尾：news 隐形按钮 / ni-more 两级选择器 / 面包屑全出血标记 ---- */
+.ni-title .ni-more{font-size:12px}
+.ni-body .ni-sum{font-size:14px}
+.news-grid[data-covers="1"] .news-item.lead .ni-sum{font-size:14px}
+.crumbs .c-sep{color:var(--muted)}
+.crumbs{font-size:12px;padding-left:20px}
+.news-actions .mini-btn:last-of-type{color:var(--ink2) !important}
+.c-sep{color:var(--muted)}
+.crumbs{padding-left:16px}

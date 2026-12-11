@@ -11,8 +11,8 @@ import os as _os
 SITE_BASE = _os.environ.get('SITE_BASE', "https://mina2026best.github.io/jfm-platform-demo")
 
 # v1.19d：版本双源——ENHANCE_VER 供缓存参数，PAGE_VER 供页脚可见版本戳（用户可辨识当前所看版本，排查「没变化」）
-ENHANCE_VER = "20261210a"
-PAGE_VER = "v1.21"
+ENHANCE_VER = "20261211a"
+PAGE_VER = "v1.22"
 _os.environ.setdefault('SITE_BASE', SITE_BASE)
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -125,7 +125,7 @@ PAGES = [
          sections=["wiki"]),
     dict(file="problems.html", title="问题速查 · 花期册",
          desc="「我遇到 X 问题」组合速查：场景 → 政策条目 + 高频术语 + 站内工具，答案可点进原文核验。",
-         sections=["problems"]),
+         sections=["problems", "guide-index"]),
     dict(file="faq.html",    title="家长 FAQ · 花期册",
          desc="20 个最常被问到的问题：入学 / 择校 / 政策 / 生活 / 会员，快问快答带入口链接。",
          sections=["faq"]),
@@ -878,7 +878,7 @@ def main():
             page_js_tags = js_tags
             if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
                 page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags
-            out = out.replace("<script>//__BUILD_JS__</script>", page_js_tags)
+            out = out.replace("<script>//__BUILD_JS__</script>", page_js_tags + f'<script src="assets/enhance.js?v={ENHANCE_VER}" defer></script>')
             # 替换主内容：定位 <main>…</main>
             import re as _re
             out = _re.sub(r'<main id="main">[\s\S]*?</main>', '<main id="main">' + sm_body + '</main>', out, count=1)
@@ -897,7 +897,7 @@ def main():
         page_js_tags = js_tags
         if pg["file"] in ("daxue.html", "me.html", "search.html", "zhuanye.html"):
             page_js_tags = f'<script src="assets/{daxue_file}" defer></script>\n' + js_tags
-        out = out.replace("<script>//__BUILD_JS__</script>", page_js_tags)
+        out = out.replace("<script>//__BUILD_JS__</script>", page_js_tags + f'<script src="assets/enhance.js?v={ENHANCE_VER}" defer></script>')
         if pg["file"] == "index.html":
             _tip = build_today_tip(tpl)
             if _tip:

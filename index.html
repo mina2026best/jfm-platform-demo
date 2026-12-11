@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/rss+xml" title="花期册 · 重庆升学资讯订阅" href="rss.xml" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"花期册 · 重庆家长升学指南","url":"https://mina2026best.github.io/jfm-platform-demo/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://mina2026best.github.io/jfm-platform-demo/search.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <link rel="stylesheet" href="assets/app.18a0f2f7.css" />
-<link rel="stylesheet" href="assets/enhance.css?v=20261210a" />
+<link rel="stylesheet" href="assets/enhance.css?v=20261211a" />
 <script>
 /* v0.80 埋点配置：填入正式 ID 即自动激活；留空时仅记录本机事件日志（jfm_event_log），不外发任何数据 */
 window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'https://hm.baidu.com/hm.js?{ID}', attach: 'd5b4ec19065d37c4b60c31c2e3e84f7d' } };
@@ -113,7 +113,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
 </header>
 
 <main id="main"><header class="hero">
-  <img class="hero-bg" src="assets/photos/banners/banner-calendar.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+  <img class="hero-bg" src="assets/photos/hero-dawn.webp?v=20261211a" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
   <div class="wrap">
     <div class="hero-flex">
       <div>
@@ -157,7 +157,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
       <span class="data-version" id="dataVersion"></span>
-      <a href="data-sources.html" style="font-size:12px;color:var(--accent)">查看数据来源与核验状态 →</a>
+      <a href="data-sources.html" style="font-size:12px;color:var(--amber-2)">查看数据来源与核验状态 →</a>
     </div>
     <p class="guide">第一次来？选好下方学段，跟着「现在该做什么」走即可；<b>拿不准就做一次入学自查</b>。</p>
   </div>
@@ -218,7 +218,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
 </section>
 <section id="home-top">
   <div class="wrap">
-      <div id="today-tip"><div class="tip-strip" role="note"><span class="tip-k">今日多懂一点</span><span><b>公民同招</b> — 公办与民办学校同步报名招生，未摇中的回公办统筹，防止单独押注民办。</span><a href="policy.html">词典全部 49 条 ↗</a><span class="tip-k">每日轮换</span></div></div>
+      <div id="today-tip"><div class="tip-strip" role="note"><span class="tip-k">今日多懂一点</span><span><b>职教高考</b> — 中职学生升入大专/本科的考试通道（「文化素质 + 职业技能」）；中职不是终点。</span><a href="policy.html">词典全部 49 条 ↗</a><span class="tip-k">每日轮换</span></div></div>
       <div id="recent-strip" class="recent-strip" hidden></div>
     <div class="home-grid2">
       <div>
@@ -242,29 +242,56 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     </div>
     <div id="kid-bar" class="kid-bar" hidden></div>
     <div class="entries">
-      <a class="entry" href="policy.html">
-        <span class="entry-art" data-art="policy"></span>
+      <a class="entry" href="policy.html" data-no="01">
+        <span class="entry-art" data-art="policy" aria-hidden="true"></span>
         <span class="entry-body"><span class="no">入口 01</span>
         <h3>找政策</h3>
         <p>2026 中考/入学/指标到校官方原文与人话对照，标注文号与生效日期。</p>
-        <span class="go">查政策 →</span></span>
+        <span class="go">进入政策库<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.01</span>
       </a>
-      <a class="entry" href="schools.html">
-        <span class="entry-art" data-art="schools"></span>
+      <a class="entry" href="schools.html" data-no="02">
+        <span class="entry-art" data-art="schools" aria-hidden="true"></span>
         <span class="entry-body"><span class="no">入口 02</span>
         <h3>找学校</h3>
         <p>90 所学校档案（概况逐项标来源）+ 11 区官方入学入口：看学校、查区县政策、选 2–3 所一键对比。</p>
-        <span class="go">看档案 · 做对比 →</span></span>
+        <span class="go">看档案 · 做对比<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.02</span>
       </a>
-      <a class="entry" href="forum.html">
-        <span class="entry-art" data-art="fact"></span>
+      <a class="entry" href="forum.html" data-no="03">
+        <span class="entry-art" data-art="fact" aria-hidden="true"></span>
         <span class="entry-body"><span class="no">入口 03</span>
         <h3>问问题</h3>
         <p>择校怎么选、材料怎么办——到家长论坛发帖，同区同学段家长一起讨论。</p>
-        <span class="go">去论坛 →</span></span>
+        <span class="go">去论坛发帖<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.03</span>
+      </a>
+      <a class="entry" href="quiz.html" data-no="04">
+        <span class="entry-art" data-art="toolbox" aria-hidden="true"></span>
+        <span class="entry-body"><span class="no">入口 04</span>
+        <h3>查工具</h3>
+        <p>入学自查、材料清单、择校对比器、大学与专业库、站内搜索——五件套按学段配好。</p>
+        <span class="go">打开工具箱<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.04</span>
+      </a>
+      <a class="entry" href="calendar.html" data-no="05">
+        <span class="entry-art" data-art="services" aria-hidden="true"></span>
+        <span class="entry-body"><span class="no">入口 05</span>
+        <h3>看日历</h3>
+        <p>幼升小到高考 17 个关键节点，按月看清要做什么，日程一键导出到手机。</p>
+        <span class="go">打开升学日历<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.05</span>
+      </a>
+      <a class="entry" href="me.html" data-no="06">
+        <span class="entry-art" data-art="profile" aria-hidden="true"></span>
+        <span class="entry-body"><span class="no">入口 06</span>
+        <h3>记档案</h3>
+        <p>孩子的学段、目标校与成绩位次记在这里，工具与资讯会跟着孩子的节奏走。</p>
+        <span class="go">建立孩子档案<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.06</span>
       </a>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:18px">不承诺升学结果 · 不做学科培训 · 机构合作资质审核、平台不背书 · 数据逐条标注来源与核验日期</p>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px">不承诺升学结果 · 不做学科培训 · 机构合作资质审核、平台不背书 · 数据逐条标注来源与核验日期</p>
   </div>
 </section>
 <section id="daohang" class="alt">
@@ -396,13 +423,13 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
   <div class="wrap">
     <div class="cols">
       <div>
-        <h5><span class="logo-dot" aria-hidden="true"></span>花期册 · 重庆</h5>
+        <h3><span class="logo-dot" aria-hidden="true"></span>花期册 · 重庆</h3>
         <p class="brand-mean">「花期册」，一本记着每个孩子花期的册子。家长不该一个人硬扛——我们把政策、节点与学校信息核到源头，关键时刻翻开就有答案。</p>
         <p>面向小升初、初升高、高考全链路的家长信息服务与生活服务平台。本站数据按官方公示持续更新并标注核验日期。</p>
         <p style="margin-top:10px">关联文档：品牌企划书 V2.0（208 页）· 经营流程 SOP 执行包</p>
       </div>
       <div>
-        <h5>站点地图</h5>
+        <h3>站点地图</h3>
         <ul>
           <li><a href="news.html">升学资讯</a></li>
           <li><a href="calendar.html">升学日历</a></li>
@@ -437,7 +464,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
         </ul>
       </div>
       <div>
-        <h5>边界与承诺</h5>
+        <h3>边界与承诺</h3>
         <ul>
           <li>不承诺升学结果</li>
           <li>不做学科培训、不导流</li>
@@ -447,17 +474,17 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
       </div>
     </div>
     <div class="legal">
-      数据更新 <time datetime="2026-12-10">2026-12-10</time> · <a href="rss.xml" class="linkbtn" style="text-decoration:underline">RSS 订阅</a> ·
+      数据更新 <time datetime="2026-12-11">2026-12-11</time> · <a href="rss.xml" class="linkbtn" style="text-decoration:underline">RSS 订阅</a> ·
       © 2026 花期册 · 不构成收益或录取承诺 · 涉及政策以重庆市教委及各区县当年度官方发布为准 · 数据逐条标注来源与核验日期 ·
       监管对齐：重庆「清朗巴渝」专项行动五条红线已纳入内容审核词库 · 会员服务协议、隐私政策与退款规则将在正式上线版本中全文公示 ·
       未成年人个人信息按《个人信息保护法》第 28/31 条最小必要收集 ·
-      <button type="button" class="linkbtn" onclick="window.print()">打印本页</button> · <button type="button" class="linkbtn" onclick="openKbdHelp()">键盘快捷键</button> · 页面版本 v1.21
+      <button type="button" class="linkbtn" onclick="window.print()">打印本页</button> · <button type="button" class="linkbtn" onclick="openKbdHelp()">键盘快捷键</button> · 页面版本 v1.22
     </div>
   </div>
 </footer>
 
 <script src="assets/data.f5547ef7.js" defer></script>
-<script src="assets/app.a3015453.js" defer></script>
+<script src="assets/app.a3015453.js" defer></script><script src="assets/enhance.js?v=20261211a" defer></script>
 
 <script>(function(){var h=location.hash;var m={"#news":"news.html","#calendar":"calendar.html","#policy":"policy.html","#quiz":"quiz.html","#schools":"schools.html","#compare":"compare.html","#zy":"zy.html","#daxue":"daxue.html","#gaozhong":"gaozhong.html","#forum":"forum.html","#community":"community.html","#learn":"community.html","#life":"life.html","#beans":"beans.html","#me":"me.html","#plans":"plans.html","#biz":"biz.html","#data-sources":"data-sources.html","#about":"about.html","#faq":"faq.html","#problems":"problems.html","#searchpage":"search.html","#wiki":"wiki.html","#contact":"contact.html"};if(h&&m[h]&&location.pathname.indexOf(m[h])===-1){location.replace(m[h]);}})();</script>
 <dialog id="school-modal"><div class="dlg">

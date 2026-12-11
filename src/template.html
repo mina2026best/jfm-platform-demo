@@ -127,7 +127,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
 </div>
 
 <header class="hero">
-  <img class="hero-bg" src="assets/photos/banners/banner-calendar.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+  <img class="hero-bg" src="assets/photos/hero-dawn.webp?v=20261211a" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
   <div class="wrap">
     <div class="hero-flex">
       <div>
@@ -171,7 +171,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
       <span class="data-version" id="dataVersion"></span>
-      <a href="#data-sources" style="font-size:12px;color:var(--accent)">查看数据来源与核验状态 →</a>
+      <a href="#data-sources" style="font-size:12px;color:var(--amber-2)">查看数据来源与核验状态 →</a>
     </div>
     <p class="guide">第一次来？选好下方学段，跟着「现在该做什么」走即可；<b>拿不准就做一次入学自查</b>。</p>
   </div>
@@ -204,29 +204,70 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     </div>
     <div id="kid-bar" class="kid-bar" hidden></div>
     <div class="entries">
-      <a class="entry" href="#policy">
-        <span class="entry-art" data-art="policy"></span>
+      <a class="entry" href="policy.html" data-no="01">
+        <span class="entry-art" data-art="policy" aria-hidden="true"></span>
         <span class="entry-body"><span class="no">入口 01</span>
         <h3>找政策</h3>
         <p>2026 中考/入学/指标到校官方原文与人话对照，标注文号与生效日期。</p>
-        <span class="go">查政策 →</span></span>
+        <span class="go">进入政策库<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.01</span>
       </a>
-      <a class="entry" href="#schools">
-        <span class="entry-art" data-art="schools"></span>
+      <a class="entry" href="schools.html" data-no="02">
+        <span class="entry-art" data-art="schools" aria-hidden="true"></span>
         <span class="entry-body"><span class="no">入口 02</span>
         <h3>找学校</h3>
         <p>__SCH_ALL__ 所学校档案（概况逐项标来源）+ 11 区官方入学入口：看学校、查区县政策、选 2–3 所一键对比。</p>
-        <span class="go">看档案 · 做对比 →</span></span>
+        <span class="go">看档案 · 做对比<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.02</span>
       </a>
-      <a class="entry" href="#forum">
-        <span class="entry-art" data-art="fact"></span>
+      <a class="entry" href="forum.html" data-no="03">
+        <span class="entry-art" data-art="fact" aria-hidden="true"></span>
         <span class="entry-body"><span class="no">入口 03</span>
         <h3>问问题</h3>
         <p>择校怎么选、材料怎么办——到家长论坛发帖，同区同学段家长一起讨论。</p>
-        <span class="go">去论坛 →</span></span>
+        <span class="go">去论坛发帖<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.03</span>
+      </a>
+      <a class="entry" href="quiz.html" data-no="04">
+        <span class="entry-art" data-art="toolbox" aria-hidden="true"></span>
+        <span class="entry-body"><span class="no">入口 04</span>
+        <h3>查工具</h3>
+        <p>入学自查、材料清单、择校对比器、大学与专业库、站内搜索——五件套按学段配好。</p>
+        <span class="go">打开工具箱<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.04</span>
+      </a>
+      <a class="entry" href="calendar.html" data-no="05">
+        <span class="entry-art" data-art="services" aria-hidden="true"></span>
+        <span class="entry-body"><span class="no">入口 05</span>
+        <h3>看日历</h3>
+        <p>幼升小到高考 17 个关键节点，按月看清要做什么，日程一键导出到手机。</p>
+        <span class="go">打开升学日历<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.05</span>
+      </a>
+      <a class="entry" href="me.html" data-no="06">
+        <span class="entry-art" data-art="profile" aria-hidden="true"></span>
+        <span class="entry-body"><span class="no">入口 06</span>
+        <h3>记档案</h3>
+        <p>孩子的学段、目标校与成绩位次记在这里，工具与资讯会跟着孩子的节奏走。</p>
+        <span class="go">建立孩子档案<i class="go-arr" aria-hidden="true">→</i></span></span>
+        <span class="entry-fig" aria-hidden="true">CH.06</span>
       </a>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin-top:18px">不承诺升学结果 · 不做学科培训 · 机构合作资质审核、平台不背书 · 数据逐条标注来源与核验日期</p>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px">不承诺升学结果 · 不做学科培训 · 机构合作资质审核、平台不背书 · 数据逐条标注来源与核验日期</p>
+  </div>
+</section>
+
+<section id="guide-index">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">GUIDE · 办理地图</span><h2>五步把材料办完</h2>
+    <p class="sec-desc">从读政策到卡节点，每一步点开就是对应的页与清单。</p></div>
+    <ol class="g-flow">
+      <li><a href="policy.html"><b>① 读政策</b><i>文号 · 生效日期 · 原文</i></a></li>
+      <li><a href="quiz.html"><b>② 自查条件</b><i>对口 / 摇号 / 指标到校</i></a></li>
+      <li><a href="problems.html"><b>③ 备材料</b><i>高频问题与清单</i></a></li>
+      <li><a href="schools-map.html"><b>④ 看通勤</b><i>主城九区地图选校</i></a></li>
+      <li><a href="calendar.html"><b>⑤ 卡节点</b><i>日程导出到手机</i></a></li>
+    </ol>
   </div>
 </section>
 
@@ -2108,13 +2149,13 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
   <div class="wrap">
     <div class="cols">
       <div>
-        <h5><span class="logo-dot" aria-hidden="true"></span>花期册 · 重庆</h5>
+        <h3><span class="logo-dot" aria-hidden="true"></span>花期册 · 重庆</h3>
         <p class="brand-mean">「花期册」，一本记着每个孩子花期的册子。家长不该一个人硬扛——我们把政策、节点与学校信息核到源头，关键时刻翻开就有答案。</p>
         <p>面向小升初、初升高、高考全链路的家长信息服务与生活服务平台。本站数据按官方公示持续更新并标注核验日期。</p>
         <p style="margin-top:10px">关联文档：品牌企划书 V2.0（208 页）· 经营流程 SOP 执行包</p>
       </div>
       <div>
-        <h5>站点地图</h5>
+        <h3>站点地图</h3>
         <ul>
           <li><a href="#news">升学资讯</a></li>
           <li><a href="#calendar">升学日历</a></li>
@@ -2149,7 +2190,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
         </ul>
       </div>
       <div>
-        <h5>边界与承诺</h5>
+        <h3>边界与承诺</h3>
         <ul>
           <li>不承诺升学结果</li>
           <li>不做学科培训、不导流</li>

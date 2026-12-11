@@ -81,7 +81,7 @@ PAGE_BUDGET = {
     "about.html": 3200,
     "compare.html": 3200,
     "me.html": 2900,
-    "problems.html": 2800,
+    "problems.html": 2960,
     "schools-guide.html": 2700,
     "schools-xx.html": 2700,
     "zy.html": 2700,

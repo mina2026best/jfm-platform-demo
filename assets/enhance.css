@@ -166,7 +166,7 @@ section.alt{background:var(--paper);border-top:1px solid var(--line);border-bott
 .sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .sec-head{display:block;border-bottom:1px solid var(--line2);padding-bottom:16px}
 .sec-head .no{display:block;background:none;border:none;padding:0;margin:0 0 10px;
-  font-family:var(--mono);color:var(--accent);font-size:11.5px;font-weight:600;letter-spacing:.3em}
+  font-family:var(--mono);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.3em}
 .sec-head .no::before,.sec-head .no::after{display:none !important}
 .sec-head h2::before{display:none}
 .sec-head h2{padding-left:0;font-size:26px;font-family:var(--display);font-weight:700;letter-spacing:.01em}
@@ -870,3 +870,129 @@ button.ni-more{font-size:12px}
 .news-actions .mini-btn:last-of-type{color:var(--ink2) !important}
 .c-sep{color:var(--muted)}
 .crumbs{padding-left:16px}
+
+/* ============================================================
+   v1.22 「九章建站」分层区块 22.1–22.11（整体可回退：删本区块即回 v1.21）
+   22.1 hero 新主视觉构图 · 22.2 章节条 · 22.3 章节诗集 · 22.4 入口卡编辑化
+   22.5 网站图谱 · 22.6 办理地图 · 22.7 订阅带照片背景 · 22.8 入场动效
+   22.9 图片质感层 · 22.10 暗色变体 · 22.11 移动端
+   ============================================================ */
+
+/* 22.1 hero 新主视觉：晨光坡道，人物留左侧作杂志式层叠，文字压纱罩 */
+.hero-bg{object-position:left center;filter:saturate(1.05) contrast(1.02)}
+.hero::after{background:linear-gradient(92deg,rgba(11,61,49,.86) 0%,rgba(11,61,49,.62) 38%,rgba(11,61,49,.30) 66%,rgba(11,61,49,.14) 100%) !important}
+
+/* 22.1b 分节节奏：全局 section 收纳（56→48，全站一致）＋卡片内边距统一 24 */
+section[id],header[id]{padding:48px 0}
+.hero{padding:48px 0 38px}
+.stage-doors .sd,.cal-grid .cal,.dao-grid a,.toc-grid a,.faq-quick a.fq,.fstep{padding:24px}
+
+/* 22.2 章节条：子页 page-banner 下的 sticky 分节导航（玻璃质感） */
+.chap-strip{position:sticky;top:52px;z-index:40;background:rgba(247,241,227,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(11,61,49,.14);box-shadow:0 1px 0 rgba(247,241,227,.6)}
+.chap-strip .cs-row{display:flex;gap:4px;overflow-x:auto;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chap-strip .cs-row::-webkit-scrollbar{display:none}
+.chap-strip .cs-row a{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:11px 13px;font-size:13px;font-weight:600;color:var(--deep);border-radius:8px;line-height:1.25;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.chap-strip .cs-row a:hover{background:rgba(217,142,50,.14);color:var(--amber-ink,var(--deep))}
+.chap-strip .cs-no{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--amber-ink,var(--deep));letter-spacing:.06em;text-transform:uppercase;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 22.3 章节诗集：page-banner / hero 里的一句引言 */
+.pb-motto{font-family:var(--display);font-size:13.5px;letter-spacing:.05em;color:rgba(247,241,227,.88);margin:10px 0 0;line-height:1.6}
+.pb-motto::before{content:'「';color:var(--amber-2)}
+.pb-motto::after{content:'」';color:var(--amber-2)}
+.hero-motto{margin-top:10px;font-size:14px;color:rgba(247,241,227,.82)}
+
+/* 22.1c hero 信任数字在亮部照片上的可读性：局部底部暗化 + 文字阴影 */
+.trust{position:relative}
+.trust::before{content:'';position:absolute;inset:-46px -50vw -18px;background:linear-gradient(180deg,rgba(11,61,49,0) 0%,rgba(11,61,49,.34) 40%,rgba(11,61,49,.66) 100%);z-index:-1;pointer-events:none}
+.trust .t-num,.trust .t-label{text-shadow:0 1px 10px rgba(11,61,49,.6),0 0 22px rgba(11,61,49,.35)}
+.hero-motto{text-shadow:0 1px 8px rgba(11,61,49,.5)}
+
+/* 22.4 入口卡编辑化：照片头 + 章号章 + 印章式 go 行 */
+.entry{position:relative;transition:transform .28s ease,box-shadow .28s ease}
+.entries{gap:12px}
+.entries .entry:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(11,61,49,.16)}
+.entry-art{display:block;height:144px;overflow:hidden;border-radius:0}
+.entry-art img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;filter:saturate(1.06) contrast(1.03);transition:transform .35s ease}
+.entry-fig{position:absolute;top:12px;right:12px;z-index:2;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--paper-warm);background:rgba(11,61,49,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:4px 10px;border-radius:999px;border:1px solid rgba(247,241,227,.28)}
+.entry-body{padding:16px 24px 16px}
+.entries .entry h3{margin:5px 0}
+.entry .go{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);color:var(--amber-ink,#9A5B10);font-weight:700;font-size:13.5px}
+.entry .go-arr{font-style:normal;transition:transform .25s ease}
+.entries .entry:hover .go-arr{transform:translateX(5px)}
+.entries .entry:hover .entry-art img{transform:scale(1.05)}
+
+/* 22.5 册页目录编辑化升级（原模块，九章风：琉璃序号 + 悬停琥珀条 + 箭头） */
+.toc-grid a{position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.toc-grid a::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber);transform:scaleY(0);transform-origin:bottom;transition:transform .25s ease}
+.toc-grid a:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,61,49,.10)}
+.toc-grid a:hover::before{transform:scaleY(1)}
+.toc-no{font-family:var(--mono);font-weight:700;color:var(--amber-ink,#9A5B10);letter-spacing:-.02em}
+.toc-grid a::after{content:'→';position:absolute;right:16px;top:50%;transform:translate(-6px,-50%);color:var(--line2);font-size:15px;opacity:0;transition:all .22s ease}
+.toc-grid a:hover::after{opacity:1;transform:translate(0,-50%);color:var(--amber)}
+
+/* 22.6 办理地图：五步深绿流程条，带箭头衔接 */
+#guide-index{padding:40px 0}
+#guide-index .sec-desc{margin-top:8px}
+.g-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px;list-style:none;padding:0}
+.g-flow li{position:relative}
+.g-flow li a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;background:linear-gradient(135deg,var(--deep),var(--deep-2));color:var(--paper-warm);padding:12px 14px;border-radius:12px;transition:transform .22s ease,box-shadow .22s ease}
+.g-flow li a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,61,49,.22)}
+.g-flow b{font-size:14.5px;letter-spacing:.01em}
+.g-flow i{font-style:normal;font-size:12px;color:rgba(247,241,227,.74);line-height:1.5}
+.g-flow li:not(:last-child)::after{content:'›';position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--amber);font-size:20px;font-weight:700;z-index:2;text-shadow:0 1px 3px rgba(11,61,49,.25)}
+
+/* 22.7 订阅带照片背景：放学教室剪影 × 深绿纱罩 */
+.sub-band{position:relative;overflow:hidden;border-radius:14px}
+.sub-band::before{content:'';position:absolute;inset:0;z-index:0;background:url('assets/photos/banners/banner-problems.jpg') center 40%/cover no-repeat;filter:saturate(1.03)}
+.sub-band::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(11,61,49,.90) 0%,rgba(11,61,49,.80) 46%,rgba(14,74,62,.66) 100%)}
+.sub-band>*{position:relative;z-index:2}
+.sub-band p{color:rgba(247,241,227,.84) !important}
+.sub-band b{color:var(--amber-2) !important}
+
+/* 22.8 入场动效（IO + 兜底定时器在 JS 侧） */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.rv-in{opacity:1;transform:none}
+@media print{.rv{opacity:1 !important;transform:none !important}}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* 22.9 子页 banner 图质感层 */
+.pb-art img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block;filter:saturate(1.05) contrast(1.02)}
+
+/* 22.10 暗色变体 */
+html.theme-dark .chap-strip{background:rgba(22,29,35,.94);border-bottom-color:#2A3A50;box-shadow:none}
+html.theme-dark .chap-strip .cs-row a{color:#D9E2DC}
+html.theme-dark .chap-strip .cs-row a:hover{background:rgba(217,142,50,.16);color:var(--amber-2)}
+html.theme-dark .entry-fig{background:rgba(16,21,26,.62);border-color:rgba(228,233,237,.24)}
+html.theme-dark .entry .go{border-top-color:#2A3A50;color:var(--amber-2)}
+html.theme-dark .entry .go{color:var(--amber-2)}
+
+/* 22.11 移动端 */
+@media (max-width:1020px){
+  .g-flow{grid-template-columns:repeat(3,1fr)}
+  .g-flow li:nth-child(3)::after{display:none}
+}
+@media (max-width:860px){
+  .chap-strip{top:50px}
+  .chap-strip .cs-row{padding:0 14px}
+  .chap-strip .cs-row a{padding:9px 11px;font-size:12.5px}
+  .g-flow{grid-template-columns:repeat(2,1fr);gap:10px}
+  .g-flow li::after{display:none}
+  .hero-bg{object-position:22% center}
+  .hero-motto{margin-top:18px;font-size:13px}
+  .entry-fig{font-size:12px;padding:3px 8px}
+}
+@media (max-width:560px){
+  .g-flow{grid-template-columns:1fr}
+}
+
+/* 22.12 审计收敛：字号下限与对比度补齐（v1.22 自查引入项一次修尽） */
+.pb-tag{font-size:12px}
+.dx-tnote{font-size:14px}
+.art-link{font-size:12px}
+.dao-quick .dq-label,.kid-bar .kb-label,.toc-head .no{font-size:12px}
+.meta{font-size:14px}
+.top .wrap{padding-left:20px;padding-right:20px}
+input::placeholder,.zy-quick input::placeholder{color:#5F6B7C;opacity:1}
+.hero .zy-quick input::placeholder{color:#B9CFC4}
+.pol-item .meta{font-size:14px;margin:4px 0}
+footer h3{color:#fff;font-size:14px;margin-bottom:10px}

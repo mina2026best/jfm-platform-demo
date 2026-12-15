@@ -59,13 +59,42 @@
   var page = (location.pathname.split('/').pop() || '').toLowerCase();
   var motto = MOTTO[page];
   if ((page === '' || page === 'index.html') && !motto) motto = MOTTO[''];
+
+  /* ---------- ②a 纯排版横幅：无照片页的统一页头（v1.23 层级一致性） ----------
+     仅当页面无 .page-banner 且首个 .sec-head 完整时，把该节的章号眉题/标题/描述
+     搬进深绿排版横幅（内容仍在 DOM，原眉题加 .taken 隐藏）；生成后与照片横幅
+     同链路：自动接入诗集与章节条。 */
+  if (!document.querySelector('.page-banner') && document.querySelector('main') && page !== '' && page !== 'index.html') {
+    var firstHead = document.querySelector('main .sec-head');
+    var firstSec = firstHead ? firstHead.closest('section[id]') : null;
+    if (firstHead && firstSec && !firstHead.classList.contains('taken')) {
+      var noEl2 = firstHead.querySelector('.no');
+      var h2El2 = firstHead.querySelector('h2');
+      var descEl2 = firstSec.querySelector('.sec-desc');
+      if (h2El2 && h2El2.textContent.trim()) {
+        var kickerTxt = noEl2 ? noEl2.textContent.trim() : '';
+        var banner2 = '<div class="wrap"><div class="page-banner pb-plain"><div><div class="pb-kicker">' + kickerTxt + '</div>' +
+          '<h2>' + h2El2.innerHTML + '</h2>' +
+          (descEl2 ? '<p class="pb-sub">' + descEl2.innerHTML + '</p>' : '') +
+          (motto ? '<p class="pb-motto">' + motto + '</p>' : '') +
+          '</div></div></div>';
+        var h1El = document.querySelector('.page-h1');
+        var h1wrap = h1El ? h1El.closest('.wrap') : null;
+        var mount = h1wrap || firstSec;
+        mount.insertAdjacentHTML(h1wrap ? 'afterend' : 'beforebegin', banner2);
+        firstHead.classList.add('taken');
+        if (descEl2) descEl2.classList.add('taken');
+      }
+    }
+  }
+
   if (page === '' || page === 'index.html') {
     /* 首页：诗集挂进 hero 文案列末尾（胶囊行之下，杂志封面引言位） */
     var hw = document.querySelector('.hero-flex') || document.querySelector('.hero .wrap');
     if (hw && motto) hw.insertAdjacentHTML('beforeend', '<p class="pb-motto hero-motto">' + motto + '</p>');
   } else if (motto) {
     var pbFirst = document.querySelector('.page-banner');
-    if (pbFirst) {
+    if (pbFirst && !pbFirst.querySelector('.pb-motto')) {
       var anchor = pbFirst.querySelector('.pb-sub') || pbFirst.querySelector('h2');
       if (anchor) anchor.insertAdjacentHTML('afterend', '<p class="pb-motto">' + motto + '</p>');
     }

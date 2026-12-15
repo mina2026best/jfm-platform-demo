@@ -996,3 +996,105 @@ input::placeholder,.zy-quick input::placeholder{color:#5F6B7C;opacity:1}
 .hero .zy-quick input::placeholder{color:#B9CFC4}
 .pol-item .meta{font-size:14px;margin:4px 0}
 footer h3{color:#fff;font-size:14px;margin-bottom:10px}
+
+/* ============================================================
+   v1.23 「杂志编辑部」分层区块 23.1–23.9（整体可回退）
+   23.1 dx-head 校名竖排 P0 修复 · 23.2 页头统一(纯排版横幅)
+   23.3 banner 后首节去重 · 23.4 hero 封面化 · 23.5 实景卡贴片
+   23.6 trust 仪式感 · 23.7 顶栏字号控件连体 · 23.8 列表节奏
+   23.9 暗色与移动端
+   ============================================================ */
+
+/* 23.1 dx-head：控件挤占导致校名逐字竖排(P0)——校名独占首行，控件换行 */
+.dx-head{row-gap:6px}
+.dx-head h4{flex:1 1 calc(100% - 150px);min-width:220px;font-size:18px;line-height:1.35}
+.dx-mini{flex:0 0 auto}
+
+/* 23.2 页头统一：pb-plain 纯排版横幅 + 照片横幅品质升级 */
+.page-banner.pb-plain{background:linear-gradient(118deg,var(--deep) 0%,var(--deep-2) 58%,#0A352C 100%);position:relative;overflow:hidden}
+.page-banner.pb-plain::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(247,241,227,.045) 0 1px,transparent 1px 26px)}
+.page-banner.pb-plain>*{position:relative;z-index:1}
+.page-banner .pb-kicker{color:var(--amber-2)}
+.page-banner h2{font-size:31px;line-height:1.3}
+.page-banner .pb-sub{max-width:46em;opacity:.92}
+.page-banner .pb-motto{margin-top:14px}
+.page-banner.pb-plain .pb-motto{margin-top:18px}
+.sec-head.taken,.sec-desc.taken{display:none}
+
+/* 23.3 banner 后首节去重：压缩重复出现的同题 sec-head */
+.chap-strip + section .sec-head{margin-bottom:14px}
+.chap-strip + section .sec-head h2{font-size:21px;color:var(--ink2)}
+.chap-strip + section .sec-head .no{margin-bottom:4px}
+
+/* 23.4 hero 封面化：大标题阶梯 + 金线强调 + 副题重排 + CTA 光晕 + 工具降噪 */
+.hero h1{font-size:clamp(38px,4.6vw,56px);line-height:1.18;letter-spacing:.01em;max-width:15.5em;text-wrap:balance}
+.hero h1 b{color:var(--amber-2);background:linear-gradient(transparent 82%,rgba(217,142,50,.42) 0);background-repeat:no-repeat;background-size:100% 42%;background-position:0 88%}
+.hero .sub{font-size:15px;line-height:1.9;max-width:33em;color:rgba(247,241,227,.92)}
+.hero-kicker{border:1px solid rgba(247,241,227,.32);background:rgba(11,61,49,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:7px 16px;border-radius:999px;letter-spacing:.16em}
+.cta-row{gap:12px}
+.cta-row .btn-primary{padding:15px 30px;font-size:15.5px;border-radius:12px;box-shadow:0 8px 26px rgba(217,142,50,.42),0 2px 8px rgba(217,142,50,.28);transition:transform .22s ease,box-shadow .22s ease}
+.cta-row .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(217,142,50,.5)}
+.cta-row .btn-ghost{border-color:rgba(247,241,227,.78);color:var(--paper-warm);background:rgba(11,61,49,.3)}
+.cta-row .btn-ghost:hover{background:rgba(247,241,227,.14)}
+.hero-motto{border-left:3px solid var(--amber);padding-left:14px;margin-top:20px;font-size:14.5px;line-height:1.7}
+.hero-motto::before,.hero-motto::after{content:none}
+.cd-bar,.zy-quick{background:rgba(11,61,49,.4);border:1px solid rgba(247,241,227,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* 23.5 右侧实景卡「杂志贴片」：白框+深影+微旋转+底部标签（实景照片本身不动） */
+.hero-art{position:relative}
+.hero-art img{position:relative;z-index:1;border:6px solid rgba(247,241,227,.94);border-radius:6px;box-shadow:0 26px 60px rgba(7,26,21,.5),0 4px 14px rgba(7,26,21,.35);transform:rotate(-1.4deg);transition:transform .3s ease}
+.hero-art:hover img{transform:rotate(-.4deg) scale(1.01)}
+.hero-art::after{content:'重庆 · 校园实景';position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(-1.4deg);z-index:2;background:var(--paper-warm);color:var(--deep);font-family:var(--display);font-size:12.5px;letter-spacing:.14em;padding:5px 16px;border-radius:3px;box-shadow:0 6px 18px rgba(7,26,21,.45);white-space:nowrap}
+
+/* 23.6 trust 信任数字仪式感：衬线大数字 + 金细分隔线 */
+.trust{align-items:stretch}
+.trust .t-item{padding:2px 26px}
+.trust .t-item + .t-item{border-left:1px solid rgba(247,241,227,.24)}
+.trust .t-num{font-family:var(--display);font-size:30px;letter-spacing:.01em}
+.trust .t-label{font-size:12.5px;letter-spacing:.02em}
+
+/* 23.7 顶栏字号控件连体化（A / A+ / A++ 分段） */
+.fs-ctl{display:flex;align-items:center;gap:0;background:var(--accent-soft);border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.fs-lead{font-size:11px;color:var(--muted);padding:0 10px 0 14px;letter-spacing:.1em;white-space:nowrap}
+.fs-btn{border:none;background:none;border-radius:0;border-left:1px solid var(--line2);padding:6px 10px;font-size:12px;font-weight:700;color:var(--muted);line-height:1}
+.fs-btn:first-of-type{border-left:none}
+.fs-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.fs-btn:hover{color:var(--accent)}
+.fs-btn[aria-pressed="true"]:hover{color:#fff}
+
+/* 23.8 列表节奏：FAQ 卡与筛选 chips 微精致 */
+.faq-item{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.faq-item summary:hover{background:rgba(14,124,102,.05)}
+.faq-item[open] summary{background:var(--accent-soft)}
+.news-toolbar{gap:10px}
+
+/* 23.8b daxue 数据卡小字下限（dx-mini/dx-badge/dx-flab/dx-empsrc） */
+.dx-mini{font-size:12px;padding:5px 10px}
+.dx-badge{font-size:12px}
+.dx-flab{font-size:12px}
+.dx-empsrc,.span.lg,span.lg{font-size:12px}
+.pb-kicker,.gov-go{font-size:12px}
+.page-banner .pb-kicker{font-size:12px}
+.page-banner h2 b{color:var(--amber-2)}
+.page-banner .pb-sub b,.page-banner .pb-sub strong{color:var(--amber-2);font-weight:700}
+.life-card .soon{font-size:12px;color:#4A6089}
+
+/* 23.9 暗色与移动端 */
+html.theme-dark .hero h1 b{background:linear-gradient(transparent 82%,rgba(234,169,79,.45) 0)}
+html.theme-dark .hero-art::after{background:#1C242B;color:#E4E9ED}
+html.theme-dark .trust .t-item + .t-item{border-left-color:#2A3A50}
+html.theme-dark .fs-ctl{background:var(--panel);border-color:#2A3A50}
+html.theme-dark .fs-btn{border-left-color:#2A3A50;color:#A8B3BC}
+html.theme-dark .fs-btn[aria-pressed="true"]{background:var(--accent);color:#10151A}
+html.theme-dark .cd-bar,html.theme-dark .zy-quick{background:rgba(22,29,35,.55);border-color:#2A3A50}
+html.theme-dark .pb-plain{background:linear-gradient(118deg,#141D24 0%,var(--panel) 100%)}
+@media (max-width:860px){
+  .hero h1{font-size:34px;line-height:1.22}
+  .hero .sub{font-size:14px}
+  .page-banner h2{font-size:24px}
+  .hero-art{margin-top:26px}
+  .hero-art::after{bottom:-10px;font-size:11.5px;padding:4px 12px}
+  .trust .t-item{padding:2px 14px}
+  .trust .t-num{font-size:24px}
+  .dx-head h4{min-width:160px}
+}

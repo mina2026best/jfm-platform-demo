@@ -1098,3 +1098,41 @@ html.theme-dark .pb-plain{background:linear-gradient(118deg,#141D24 0%,var(--pan
   .trust .t-num{font-size:24px}
   .dx-head h4{min-width:160px}
 }
+
+/* ================= 24 · v1.24 「架构与层次」（design-distilled 蒸馏落地） =================
+   来源：Refactoring UI（阴影阶梯/层次三杠杆）+ NN/g IA 与导航（hub-and-spoke/页脚第二导航）
+        + USWDS（面包屑当前位置高亮）——全部规则见 skills/design-distilled/SKILL.md */
+
+/* 24.1 阅读进度条：顶部金线（rAF 节流，enhance.js ⑤） */
+.rd-progress{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:300;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--amber-2));transform:scaleX(0);transform-origin:0 50%}
+
+/* 24.2 章末 pager：上一章/下一章（连续阅读链路，enhance.js ⑥） */
+.chap-pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 6px}
+.chap-pager a,.chap-pager span{display:flex;flex-direction:column;gap:7px;padding:18px 22px;
+  border:1px solid var(--line);border-radius:14px;background:var(--paper-warm);box-shadow:var(--sh-sm,0 1px 2px rgba(9,42,32,.06))}
+.chap-pager a{text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.chap-pager a:hover{transform:translateY(-3px);box-shadow:var(--sh-md,0 4px 12px rgba(9,42,32,.10));border-color:rgba(14,124,102,.45)}
+.chap-pager .cp-dir{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent)}
+.chap-pager .cp-title{font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink)}
+.chap-pager a.cp-next{align-items:flex-end;text-align:right}
+.chap-pager .cp-off{visibility:hidden}
+@media(max-width:600px){.chap-pager{gap:10px}.chap-pager a,.chap-pager span{padding:14px 16px}.chap-pager .cp-title{font-size:15px}}
+
+/* 24.3 阴影阶梯（Refactoring UI：透明黑双层，禁止实灰） */
+:root{--sh-sm:0 1px 2px rgba(9,42,32,.06);--sh-md:0 4px 12px rgba(9,42,32,.10);--sh-lg:0 16px 32px rgba(9,42,32,.15)}
+html.theme-dark{--sh-sm:0 1px 2px rgba(0,0,0,.4);--sh-md:0 4px 12px rgba(0,0,0,.5);--sh-lg:0 16px 32px rgba(0,0,0,.6)}
+
+/* 24.4 FAQ 卡 hover 补齐（gov-item/toc-grid 已有，节奏统一到同一阶梯） */
+.faq-item{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.faq-item:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+
+/* 24.5 页脚四栏 IA（升级自三栏；390 折两栏） */
+footer .cols{grid-template-columns:1.5fr 1fr 1fr 1fr}
+footer .foot-plain li{color:#A7B6C6}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr;row-gap:26px}}
+@media(max-width:600px){footer .cols{grid-template-columns:1fr}}
+
+/* 24.6 面包屑当前位置（USWDS：当前页重、可点击级轻） */
+.crumbs [aria-current]{color:var(--ink);font-weight:600;border-bottom:none}
+.crumbs b,.crumbs strong{color:var(--ink);font-weight:600}

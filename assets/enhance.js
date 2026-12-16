@@ -1,12 +1,14 @@
-/* enhance.js · v1.22 「九章建站」行为层
+/* enhance.js · v1.24 「架构与层次」行为层
    职责：①全站 banner/入口卡艺术照片注入（带缓存指纹）
         ②子页章节条（sticky 分节导航，自动从 DOM 生成）
         ③章节诗集（page-banner 一句诗性引言）
         ④入场动效（IntersectionObserver，尊重 prefers-reduced-motion）
+        ⑤阅读进度条（顶部金线，rAF 节流）
+        ⑥章末 pager（上一章/下一章，hub-and-spoke 连续阅读）
    纪律：不触碰 school-* 实景照片的展示位（entry-art data-art="schools"/"fact" 保留原实景） */
 (function () {
   'use strict';
-  var ENH = '20261211a';
+  var ENH = '20261216a';
   var Q = '?v=' + ENH;
 
   /* ---------- ① 艺术照片注入 ---------- */
@@ -127,6 +129,53 @@
     pb.insertAdjacentElement('afterend', nav);
   }
   document.querySelectorAll('.page-banner').forEach(buildStrip);
+
+  /* ---------- ⑤ 阅读进度条（顶部金线） ---------- */
+  var prog = document.createElement('div');
+  prog.className = 'rd-progress';
+  prog.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(prog);
+  var pTick = false;
+  window.addEventListener('scroll', function () {
+    if (pTick) return;
+    pTick = true;
+    window.requestAnimationFrame(function () {
+      var h = document.documentElement;
+      var mx = h.scrollHeight - h.clientHeight;
+      prog.style.transform = 'scaleX(' + (mx > 0 ? Math.min(1, h.scrollTop / mx) : 0) + ')';
+      pTick = false;
+    });
+  }, { passive: true });
+
+  /* ---------- ⑥ 章末 pager：上一章 / 下一章 ---------- */
+  var FLOW = [
+    ['index.html', '首页 · 升学总览'],
+    ['news.html', '升学资讯'],
+    ['calendar.html', '升学日历'],
+    ['policy.html', '政策库与人话词典'],
+    ['quiz.html', '入学自查'],
+    ['schools.html', '学校档案库'],
+    ['daxue.html', '大学与专业库'],
+    ['zy.html', '志愿参考'],
+    ['compare.html', '择校对比'],
+    ['problems.html', '问题速查'],
+    ['wiki.html', '升学百科'],
+    ['faq.html', '家长 FAQ'],
+    ['life.html', '生活服务'],
+    ['about.html', '关于花期册']
+  ];
+  var curF = page || 'index.html';
+  var fIdx = -1;
+  for (var fi = 0; fi < FLOW.length; fi++) { if (FLOW[fi][0] === curF) { fIdx = fi; break; } }
+  if (fIdx >= 0 && document.querySelector('main')) {
+    var prevF = fIdx > 0 ? FLOW[fIdx - 1] : null;
+    var nextF = fIdx < FLOW.length - 1 ? FLOW[fIdx + 1] : null;
+    var pagerHtml = '<div class="wrap"><nav class="chap-pager" aria-label="章节翻页">' +
+      (prevF ? '<a class="cp-prev" href="' + prevF[0] + '"><span class="cp-dir">← 上一章</span><span class="cp-title">' + prevF[1] + '</span></a>' : '<span class="cp-prev cp-off" aria-hidden="true"></span>') +
+      (nextF ? '<a class="cp-next" href="' + nextF[0] + '"><span class="cp-dir">下一章 →</span><span class="cp-title">' + nextF[1] + '</span></a>' : '<span class="cp-next cp-off" aria-hidden="true"></span>') +
+      '</nav></div>';
+    document.querySelector('main').insertAdjacentHTML('beforeend', pagerHtml);
+  }
 
   /* ---------- ④ 入场动效 ---------- */
   try {

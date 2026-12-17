@@ -1,6 +1,18 @@
 /* ---------- 资讯数据（由 collect.py 生成 · 请勿手改；改内容请编辑 src/news/seed.json 后重新运行） ---------- */
 var NEWS_FEED = [
   {
+    "t": "重庆市儿童青少年近视预防控制条例",
+    "url": "http://www.cq.xinhuanet.com/20261214/50fd69adeeb74fe7a1e6a7e1a0a0d850/c.html",
+    "src": "新华网重庆",
+    "cat": "安全提醒",
+    "sum": "重庆市儿童青少年近视预防控制条例-\"第八条 共青团、妇联等团体，应当根据章程或者职责，开展儿童青少年近视预防控制工作。\"",
+    "stages": [],
+    "date": "2026-12-16",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "U17世界杯进球者走进高考考场 “读书”和“踢球”必须二选一吗？",
     "url": "https://www.cqnews.net/web/content_1581771557486592000.html",
     "src": "华龙网",
@@ -1538,4 +1550,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-15 13:00", "seed": 21, "collected": 103, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-16 13:00", "seed": 21, "collected": 104, "fetchedPending": 0};

@@ -1,6 +1,18 @@
 /* ---------- 资讯数据（由 collect.py 生成 · 请勿手改；改内容请编辑 src/news/seed.json 后重新运行） ---------- */
 var NEWS_FEED = [
   {
+    "t": "2027研考在即 教育部公布招考违法违规行为举报电话",
+    "url": "https://www.cqnews.net/web/content_1583052642482872320.html",
+    "src": "华龙网",
+    "cat": "政策速递",
+    "sum": "华龙网成立于2000年，是重庆市委市政府官方新闻门户、国家首批省级重点新闻网站，2024年与第1眼新闻重组为第1眼TV。",
+    "stages": [],
+    "date": "2026-12-17",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "重庆市儿童青少年近视预防控制条例",
     "url": "http://www.cq.xinhuanet.com/20261214/50fd69adeeb74fe7a1e6a7e1a0a0d850/c.html",
     "src": "新华网重庆",
@@ -1550,4 +1562,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-16 13:00", "seed": 21, "collected": 104, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-17 13:00", "seed": 21, "collected": 105, "fetchedPending": 0};

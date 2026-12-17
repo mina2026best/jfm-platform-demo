@@ -5,6 +5,7 @@
 var DAO_NOTE = '本站于 2026-10-02 逐条实测每个入口（73 个全部可打开，2026-10-30 复测），域名与站名一一核对。';
 var DAO_ZHENG = {
   t: '⚠ 行政区划调整提醒（影响入学口径）',
+  s: '2025-11 渝府发〔2025〕15号：撤销江北、渝北两区，设立两江新区——涉及划片入学的旧口径信息，请以新公告与对应区教育部门为准。',
   d: '2025-11-07 重庆市人民政府公告（渝府发〔2025〕15号）：撤销江北区、渝北区，设立两江新区，2026-01-25 正式挂牌；水土、复兴、蔡家岗、施家梁、童家溪划归两江新区，原渝北区大湾镇、统景镇、大盛镇、兴隆镇、茨竹镇划归北碚区。凡以「江北区/渝北区」旧口径发布的划片与入学信息，请以新公告与对应区教育部门为准。',
   u: 'https://www.cq.gov.cn/ywdt/tzgg/202511/t20251110_15152219.html'
 };
@@ -233,7 +234,8 @@ function renderDaoFull(){
 /* 行政区划提醒卡（两个页面都显示） */
 function renderDaoZheng(){
   var z = document.getElementById('dao-zheng'); if(!z) return;
-  z.innerHTML = '<b>' + esc(DAO_ZHENG.t) + '</b><p>' + esc(DAO_ZHENG.d) + '</p>'
+  z.innerHTML = '<b>' + esc(DAO_ZHENG.t) + '</b><p>' + esc(DAO_ZHENG.s || DAO_ZHENG.d) + '</p>'
+    + (DAO_ZHENG.s ? '<details class="zh-detail"><summary>公告全文 ▾</summary><p>' + esc(DAO_ZHENG.d) + '</p></details>' : '')
     + '<a href="' + hrefEnc(DAO_ZHENG.u) + '" target="_blank" rel="noopener">市政府公告原文 ↗</a>'
     + ' · <a href="schools.html#lj-guide">两江升学专题 →</a>';
 }

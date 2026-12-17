@@ -1,7 +1,7 @@
 /* ---------- v0.7：数据来源面板 ---------- */
 function renderDataSources(){
   var dv = document.getElementById('dataVersion');
-  if(dv){ dv.innerHTML = '数据版本：<b>' + DATA_VERSION.label + '</b>（版本 ' + DATA_VERSION.id + ' · 截至 ' + DATA_VERSION.asOf + '）'; }
+  if(dv){ dv.innerHTML = '数据截至 <b>' + DATA_VERSION.asOf + '</b> · 逐条标注来源与核验日期'; }
   var box = document.getElementById('ds-table'); if(!box) return;
   var rows = Object.keys(DATA_SOURCES).map(function(k, i){
     var d = DATA_SOURCES[k];

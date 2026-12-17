@@ -1136,3 +1136,12 @@ footer .foot-plain li{color:#A7B6C6}
 /* 24.6 面包屑当前位置（USWDS：当前页重、可点击级轻） */
 .crumbs [aria-current]{color:var(--ink);font-weight:600;border-bottom:none}
 .crumbs b,.crumbs strong{color:var(--ink);font-weight:600}
+
+/* 24.8 区划提醒公告全文折叠（v1.25 内容减负：摘要+details，全文仍在 DOM） */
+.zh-detail{margin:8px 0 4px}
+.zh-detail summary{cursor:pointer;font-size:12px;color:var(--accent);font-family:var(--mono);letter-spacing:.04em;list-style:none}
+.zh-detail summary::-webkit-details-marker{display:none}
+.zh-detail summary::before{content:'▸ ';font-size:11px}
+.zh-detail[open] summary::before{content:'▾ '}
+.zh-detail p{margin:6px 0 0;font-size:12.5px;color:#A7B6C6}
+html.theme-dark .zh-detail p{color:rgba(198,208,220,.78)}

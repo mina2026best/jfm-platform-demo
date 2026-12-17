@@ -1145,3 +1145,8 @@ footer .foot-plain li{color:#A7B6C6}
 .zh-detail[open] summary::before{content:'▾ '}
 .zh-detail p{margin:6px 0 0;font-size:12.5px;color:#A7B6C6}
 html.theme-dark .zh-detail p{color:rgba(198,208,220,.78)}
+
+/* 24.9 资讯卡排版紧凑化（v1.25 采集数据增量后页长回预算；不动内容只压留白） */
+.news-item{padding:11px 14px}
+.news-grid{gap:11px}
+.news-item .ni-t{line-height:1.55}

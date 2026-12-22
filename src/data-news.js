@@ -1,6 +1,18 @@
 /* ---------- 资讯数据（由 collect.py 生成 · 请勿手改；改内容请编辑 src/news/seed.json 后重新运行） ---------- */
 var NEWS_FEED = [
   {
+    "t": "新华每日电讯丨重庆忠县：探索县域义务教育优质均衡新路径",
+    "url": "http://www.cq.xinhuanet.com/20261222/463cf79d8d9342ca965a098f094e422f/c.html",
+    "src": "新华网重庆",
+    "cat": "政策速递",
+    "sum": "新华每日电讯丨重庆忠县：探索县域义务教育优质均衡新路径-\"这是忠县优化基础教育资源配置后的一个寻常场景。\"",
+    "stages": [],
+    "date": "2026-12-22",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "重庆市教育委员会关于2026年终身教育特色品牌项目立项结果的公示",
     "url": "http://jw.cq.gov.cn/zwxx_209/gggs/202612/t20261218_16787071.html",
     "src": "重庆市教育委员会",
@@ -1586,4 +1598,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-22 08:00", "seed": 21, "collected": 107, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-22 13:31", "seed": 21, "collected": 108, "fetchedPending": 0};

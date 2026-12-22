@@ -1586,4 +1586,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-20 14:21", "seed": 21, "collected": 107, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-22 08:00", "seed": 21, "collected": 107, "fetchedPending": 0};

@@ -1,6 +1,30 @@
 /* ---------- 资讯数据（由 collect.py 生成 · 请勿手改；改内容请编辑 src/news/seed.json 后重新运行） ---------- */
 var NEWS_FEED = [
   {
+    "t": "硕博培养新模式！“学位+急需高层次人才培养专项”管理办法来了",
+    "url": "https://www.cqnews.net/c/6169/7868/web/content_1585966609575645184.html",
+    "src": "华龙网",
+    "cat": "升学动态",
+    "sum": "华龙网成立于2000年，是重庆市委市政府官方新闻门户、国家首批省级重点新闻网站，2024年与第1眼新闻重组为第1眼TV。",
+    "stages": [],
+    "date": "2026-12-25",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
+    "t": "要闻 重庆市教育考试院智能服务上线啦！ 2026-12-24",
+    "url": "https://www.cqksy.cn/uploadFile/infopub/202612/2135991840527622144.pdf?fileName=XCX-tw.pdf&fileSize=266141",
+    "src": "重庆市教育考试院",
+    "cat": "政策速递",
+    "sum": "",
+    "stages": [],
+    "date": "2026-12-25",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "新华每日电讯丨重庆忠县：探索县域义务教育优质均衡新路径",
     "url": "http://www.cq.xinhuanet.com/20261222/463cf79d8d9342ca965a098f094e422f/c.html",
     "src": "新华网重庆",
@@ -1610,4 +1634,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-24 13:30", "seed": 21, "collected": 109, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-25 13:00", "seed": 21, "collected": 111, "fetchedPending": 0};

@@ -11,8 +11,8 @@ import os as _os
 SITE_BASE = _os.environ.get('SITE_BASE', "https://mina2026best.github.io/jfm-platform-demo")
 
 # v1.19d：版本双源——ENHANCE_VER 供缓存参数，PAGE_VER 供页脚可见版本戳（用户可辨识当前所看版本，排查「没变化」）
-ENHANCE_VER = "20261217a"
-PAGE_VER = "v1.25"
+ENHANCE_VER = "20261227a"
+PAGE_VER = "v1.26"
 _os.environ.setdefault('SITE_BASE', SITE_BASE)
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -756,7 +756,7 @@ def main():
         _stage = _m.group(1)
         _blk = _m.group(2)
         _d = _re.search(r'<span class="date">([\d]{4}-[\d]{2})', _blk)
-        _t = _re.search(r'<h4>([^<]+)</h4>', _blk)
+        _t = _re.search(r'<(?:h3|h4)>([^<]+)</(?:h3|h4)>', _blk)
         if _d and _t:
             _cal_nodes.append({"stage": _stage, "date": _d.group(1), "title": _t.group(1)})
     if _cal_nodes:

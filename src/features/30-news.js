@@ -132,7 +132,7 @@ function newsItemHTML(x, lead){
     + (x.stages && x.stages.length ? x.stages.map(function(sg){ return '<span class="stage-tag">' + esc(sg) + '</span>'; }).join('') : '')
     + '<span>' + esc(x.src || '') + '</span><span>' + esc(x.date || '') + '</span>'
     + (x._local ? '<span class="ni-tag local">本机编辑</span>' : '') + '</div>'
-    + '<h4 class="ni-title">' + titleLink
+    + '<h3 class="ni-title">' + titleLink
     + ' <button class="ni-more" onclick="toggleNewsBody(this)" data-target="self">摘要 ▾</button></h4>'
     + (x.sum ? '<p class="ni-sum">' + esc(x.sum) + '</p>' : '')
     + bodyHTML

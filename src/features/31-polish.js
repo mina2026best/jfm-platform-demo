@@ -113,6 +113,6 @@ function initReveal(){
         io.unobserve(en.target);
       }
     });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+  }, { rootMargin: '0px 0px 18% 0px', threshold: 0.04 });
   pend.forEach(function(el){ io.observe(el); });
 }

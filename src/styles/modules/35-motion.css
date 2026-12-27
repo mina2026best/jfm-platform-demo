@@ -1,10 +1,11 @@
 /* ============ v1.17：入场渐显（克制动效） ============
-   原则：只做 8px 位移 + 透明度，时长 320ms，一次触发不回放；
+   原则：只做 8px 位移，时长 220ms，一次触发不回放；
    首屏内容永不渐显（JS 判定），动态插入内容（加载更多）不渐显。
-   卡片 hover 统一语言在 31-aesthetics（.cal/.dx-card 已并入）。 */
+   卡片 hover 统一语言在 31-aesthetics（.cal/.dx-card 已并入）。
+   v1.26：去透明度淡入——mid-fade 会被审计同步采样、打印与截图捕成伪低对比；位移不影响颜色采样。 */
 
-.rv{opacity:0;transform:translateY(8px)}
-.rv.rv-on{opacity:1;transform:none;transition:opacity .32s ease-out,transform .32s ease-out}
+.rv{transform:translateY(8px)}
+.rv.rv-on{transform:none;transition:transform .22s ease-out}
 
 /* 列表微错落：同容器相邻卡片 40ms 级联（最多 6 个，避免长列表尾延迟） */
 .rv-group .rv.rv-on:nth-child(2){transition-delay:40ms}

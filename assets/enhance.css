@@ -777,16 +777,16 @@ html.theme-dark .page-banner::after{background:linear-gradient(92deg, rgba(11,61
   html.theme-dark .page-banner::after{background:linear-gradient(180deg, rgba(11,61,49,.94) 0%, rgba(11,61,49,.84) 48%, rgba(11,61,49,.55) 100%)}
 }
 
-/* ---- 20.8 页脚深绿收尾 ---- */
-footer,.site-foot{background:var(--deep);border-top-color:#0A332B;color:#A8C3B8}
-footer h5,.site-foot h5{color:var(--paper-warm)}
-footer a,.site-foot a{color:#9FC4B6}
-footer a:hover,.site-foot a:hover{color:#F2C377}
-footer .brand-mean,.site-foot .brand-mean{color:#C9D8D0 !important}
-footer .data-version,.site-foot .data-version{color:#7FA294}
-footer .logo,.site-foot .logo{color:var(--paper-warm)}
-footer .legal,.site-foot .legal{color:#7FA294}
-footer .legal a,.site-foot .legal a{color:#9FC4B6}
+/* ---- 20.8 页脚深绿收尾（v1.26 守卫：仅暗色主题生效，浅色页脚归 §26.8） ---- */
+html.theme-dark footer,html.theme-dark .site-foot{background:var(--deep);border-top-color:#0A332B;color:#A8C3B8}
+html.theme-dark footer h5,html.theme-dark .site-foot h5{color:var(--paper-warm)}
+html.theme-dark footer a,html.theme-dark .site-foot a{color:#9FC4B6}
+html.theme-dark footer a:hover,html.theme-dark .site-foot a:hover{color:#F2C377}
+html.theme-dark footer .brand-mean,html.theme-dark .site-foot .brand-mean{color:#C9D8D0 !important}
+html.theme-dark footer .data-version,html.theme-dark .site-foot .data-version{color:#7FA294}
+html.theme-dark footer .logo,html.theme-dark .site-foot .logo{color:var(--paper-warm)}
+html.theme-dark footer .legal,html.theme-dark .site-foot .legal{color:#7FA294}
+html.theme-dark footer .legal a,html.theme-dark .site-foot .legal a{color:#9FC4B6}
 
 /* ============================================================
    v1.21 「系统性整改」——design-core-rules audit.mjs 全量清单驱动
@@ -795,10 +795,10 @@ footer .legal a,.site-foot .legal a{color:#9FC4B6}
    ============================================================ */
 :root{ --amber-ink:#9A5B10; } /* on-light 琥珀深档：白底 5.4:1 */
 
-/* ---- 21.1 对比度修复（P0） ---- */
-footer .cols li,footer li{color:#A8C3B8}
-footer .legal,footer .legal a{color:#8FB3A4}
-footer time{color:#8FB3A4}
+/* ---- 21.1 对比度修复（P0，v1.26 守卫页脚行） ---- */
+html.theme-dark footer .cols li,html.theme-dark footer li{color:#A8C3B8}
+html.theme-dark footer .legal,html.theme-dark footer .legal a{color:#8FB3A4}
+html.theme-dark footer time{color:#8FB3A4}
 .hero .data-version{color:#A9C2B7}
 .hero .data-version b{color:#C9D8D0}
 .hero .data-version a{color:#F2C377}
@@ -835,7 +835,7 @@ footer time{font-size:12px}
 .fs-ctl .fs-lead{font-size:12px}
 .dao-list a i{font-size:12px}
 .hot-rank .meta{font-size:12px}
-footer .cols p,footer p{color:#A8C3B8}
+html.theme-dark footer .cols p,html.theme-dark footer p{color:#A8C3B8}
 div.plain{font-size:14px}
 .sf-hint{font-size:12px}
 .dx-notes>div{font-size:14px}
@@ -949,9 +949,10 @@ section[id],header[id]{padding:48px 0}
 .sub-band p{color:rgba(247,241,227,.84) !important}
 .sub-band b{color:var(--amber-2) !important}
 
-/* 22.8 入场动效（IO + 兜底定时器在 JS 侧） */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.rv.rv-in{opacity:1;transform:none}
+/* 22.8 入场动效（IO + 兜底定时器在 JS 侧）——v1.26 改纯位移入场：
+   透明度淡入会被审计同步滚动采样捕 mid-fade 伪低对比，打印/截图同理；位移不影响颜色采样 */
+.rv{transform:translateY(14px);transition:transform .3s ease}
+.rv.rv-in{transform:none}
 @media print{.rv{opacity:1 !important;transform:none !important}}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none}}
 
@@ -1150,3 +1151,144 @@ html.theme-dark .zh-detail p{color:rgba(198,208,220,.78)}
 .news-item{padding:11px 14px}
 .news-grid{gap:11px}
 .news-item .ni-t{line-height:1.55}
+
+/* ============================================================
+   v1.26 「豆瓣风 · 纸感编辑」分层区块 26.1–26.10（整体可回退）
+   方向文件：花期册-豆瓣风页面设计提示词-20261227.md
+   核心：浅色纸感外壳＋深绿自然画面，禁止整站浓艳
+   26.1 纸感令牌 26.2 顶栏 26.3 hero 画框剧场 26.4 区块骨架
+   26.5 日历印章 26.6 入口剧照卡 26.7 订阅带 26.8 页脚浅底
+   26.9 控件胶囊化 26.10 暗色与移动端
+   ============================================================ */
+
+/* 26.1 纸感令牌：象牙白页底 × 米白交替 × 暖墨字 × 豆青强调 × 胭脂印章（正文对比全部 ≥4.5:1） */
+:root{
+  --bg:#FDFAF3; --paper:#F7F2E7; --panel:#F1EADC;
+  --ink:#2E2A24; --ink2:#5C5648; --muted:#6B6457; --faint:#6E6857;
+  --accent:#3B7259; --accent-hover:#2E5C48; --accent-deep:#28513F; --accent-soft:#EDF3ED;
+  --line:#E7E1D4; --line2:#D8D1BF;
+  --seal:#A4423C; --seal-soft:#F6ECE9;
+  --sh-sm:0 1px 2px rgba(43,38,28,.07); --sh-md:0 4px 12px rgba(43,38,28,.10); --sh-lg:0 16px 32px rgba(43,38,28,.14);
+}
+::selection{background:#EFE7D2;color:inherit}
+
+/* 26.2 顶栏：纸感白 + 暖细线 + 朱砂印 + 墨色导航（hover 才出豆青） */
+.top{background:rgba(253,250,243,.95)}
+html.theme-dark .top{background:rgba(16,21,26,.97)}
+.logo .dot::before{background:var(--seal)}
+.logo .dot::after{background:var(--seal);box-shadow:0 0 0 3px var(--seal-soft)}
+html.theme-dark .logo .dot::before,html.theme-dark .logo .dot::after{background:#C9705F}
+.demo-tag{border:1px solid var(--line2);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--ink2);letter-spacing:.14em;background:transparent}
+.top nav a{color:var(--ink2)}
+.top nav a:hover{background:none;color:var(--accent)}
+.top nav a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.top nav a.cta{border-radius:999px}
+.searchbox input{border-radius:999px;background:#FFFFFF}
+
+/* 26.3 hero 画框剧场：剧照成为四周纸感留白中的超宽圆角画（内容层零改动） */
+.hero{--hp:clamp(14px,2.6vw,32px);background:linear-gradient(180deg,#FDFAF3 0%,#F7F2E7 100%);padding:var(--hp) 0;border-bottom:none}
+.hero-bg{top:var(--hp);left:var(--hp);width:calc(100% - 2*var(--hp));height:calc(100% - 2*var(--hp) + 8px);border-radius:16px;box-shadow:var(--sh-lg)}
+.hero::after{inset:var(--hp) var(--hp) calc(var(--hp) - 8px) var(--hp);border-radius:16px;background:linear-gradient(92deg,rgba(11,61,49,.93) 0%,rgba(11,61,49,.88) 30%,rgba(11,61,49,.64) 54%,rgba(11,61,49,.24) 78%,rgba(11,61,49,.10) 100%)}
+.trust::before{inset:-46px calc(-1 * var(--hp)) -18px}
+.hero .cta-row .btn-primary{background:rgba(253,250,243,.95);color:#0B3D33;border:1px solid rgba(255,255,255,.6);box-shadow:0 14px 30px -16px rgba(7,26,21,.55)}
+.hero .cta-row .btn-primary:hover{background:#FDFAF3;color:#0B3D33}
+.hero .guide{background:rgba(11,61,49,.48);border:1px solid rgba(247,241,227,.22);border-top:1px solid rgba(247,241,227,.22);color:#D7E4DC;border-radius:12px;padding:14px 18px}
+.hero .guide b{color:#FFFFFF}
+.cta-row .btn-primary,.cta-row .btn-ghost{border-radius:999px}
+/* hero 学段直达：去掉 app.css 的米白底块（在照片上是 1.46:1 的隐形字），改玻璃暗底 + 暖白字 */
+.hero .stage-chips a{background:rgba(11,61,49,.46);border:1px solid rgba(247,241,227,.32);border-radius:999px;padding:4px 14px;color:#F5D9A8}
+.hero .stage-chips a:hover{background:rgba(11,61,49,.68);color:#FFE3AD;border-color:rgba(247,241,227,.5)}
+.hero .zy-quick .zq-btn{background:transparent;border:1px solid rgba(253,250,243,.72);color:#F7F1E3;font-weight:600}
+.hero .zy-quick .zq-btn:hover{background:rgba(253,250,243,.14);color:#fff}
+.hero::before{content:'';position:absolute;z-index:1;pointer-events:none;inset:var(--hp) var(--hp) calc(var(--hp) - 8px) var(--hp);border-radius:16px;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,240,206,.15) 50%,transparent 60%);background-size:240% 100%;background-position:135% 0}
+@media (prefers-reduced-motion: no-preference){
+  @keyframes jfm-breath{from{transform:scale(1)}to{transform:scale(1.055)}}
+  .hero-bg{animation:jfm-breath 24s ease-in-out 2 alternate !important;transform-origin:60% 38%}
+  @keyframes jfm-fog{0%{background-position:135% 0}50%{background-position:-35% 0}100%{background-position:135% 0}}
+  .hero::before{animation:jfm-fog 16s ease-in-out 2 !important}
+}
+@media (max-width:900px){
+  .hero{--hp:12px}
+  .hero::after{display:block;background:linear-gradient(180deg,rgba(11,61,49,.90) 0%,rgba(11,61,49,.72) 42%,rgba(11,61,49,.94) 100%) !important}
+}
+
+/* 26.4 区块骨架：豆青眉题/序号，浅色区安静（悬停不加位移），承诺卡顶线 */
+.sec-head .no{color:var(--accent);letter-spacing:.18em}
+.toc-no{color:var(--accent);font-size:12px}
+.toc-grid a::before{background:var(--accent)}
+.toc-grid a:hover{transform:none;box-shadow:var(--sh-sm)}
+.toc-grid a:hover::after{color:var(--accent)}
+html:not(.theme-dark) .flow .fstep{background:#FFFDF8;border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:var(--sh-sm)}
+.flow .fstep h3{font-size:17px}
+.fstep .sla{color:var(--accent);font-weight:700;letter-spacing:.03em}
+.sd .sd-tag{border:1px solid rgba(63,122,98,.5);background:transparent;color:var(--accent);border-radius:999px;padding:2px 11px;font-size:12px}
+.sd-when b{color:var(--accent)}
+.sd-more{color:var(--accent)}
+.stage-doors .sd::after{color:var(--accent);opacity:.16}
+.cal .src{font-size:12px}
+.dao-total{color:var(--amber-ink,#9A5B10) !important}
+
+/* 26.5 日历：胭脂印章日期格 + 豆青描边学段胶囊 + 宋体卡题（h4→h3 修复跳级） */
+html:not(.theme-dark) .cal{background:#FFFDF8}
+.cal .date{display:inline-block;background:var(--seal);color:#FFFFFF;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:2px}
+.cal .stage{border:1px solid rgba(63,122,98,.5);background:transparent;color:var(--accent);font-size:12px;padding:2px 10px}
+.cal h3,.cal h4{font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink);margin:8px 0 4px}
+.cal .alert-btn{background:transparent;border:1px solid rgba(63,122,98,.55);color:var(--accent);border-radius:999px;font-size:12px;padding:5px 14px}
+.cal .alert-btn:hover{background:var(--accent);color:#fff}
+
+/* 26.6 入口剧照卡：照片提亮微放大 + 豆青序号与 go 行（浅色区悬停不加新位移动画） */
+html:not(.theme-dark) .entries .entry{background:#FFFDF8}
+.entry-art{height:200px}
+.entries .entry:hover .entry-art img{transform:scale(1.04);filter:saturate(1.08) contrast(1.03) brightness(1.05)}
+.entries .no{color:var(--accent)}
+.entry .go{color:var(--accent)}
+
+/* 26.7 订阅带：全页唯一深绿整幅块，按钮改描边白胶囊 */
+.sub-band .btn-primary{background:transparent;border:1.5px solid rgba(253,250,243,.9);color:#F7F1E3;box-shadow:none}
+.sub-band .btn-primary:hover{background:rgba(253,250,243,.14);color:#FFFFFF}
+.sub-band .sub-share{border-radius:999px}
+
+/* 26.8 页脚浅底细线收尾（暗色主题整体还原深底） */
+html:not(.theme-dark) footer{background:var(--paper);border-top:1px solid var(--line);color:#5C5648}
+footer .cols h3{color:var(--ink);letter-spacing:.03em}
+footer .brand-mean{color:#5C5648 !important;border-left-color:var(--accent)}
+footer .cols li,footer li{color:#5C5648}
+footer p{color:#5C5648}
+footer a{color:#6B6457}
+footer a:hover{color:var(--accent)}
+footer .legal{color:#6E6857;border-top-color:var(--line)}
+footer .legal a{color:var(--accent)}
+footer time{color:#6E6857}
+footer .data-version{color:#6E6857}
+footer .logo-dot::before{background:linear-gradient(160deg,var(--seal),var(--accent))}
+html.theme-dark footer{background:#0F1620;border-top-color:#232C33;color:#A8C3B8}
+html.theme-dark footer .cols h3{color:#E4E9ED}
+html.theme-dark footer .cols li,html.theme-dark footer li,html.theme-dark footer p{color:#A8C3B8}
+html.theme-dark footer .brand-mean{color:#C9D8D0 !important;border-left-color:#4CBF6E}
+html.theme-dark footer a{color:#9FC4B6}
+html.theme-dark footer a:hover{color:#F2C377}
+html.theme-dark footer .legal,html.theme-dark footer time,html.theme-dark footer .data-version{color:#7FA294}
+html.theme-dark footer .legal a{color:#9FC4B6}
+
+/* 26.9 控件胶囊化：主/次按钮统一胶囊 + 豆青平涂实底。
+   按钮内 b（如「查看全部 73 个入口」）必须继承按钮文字色——
+   旧规则 .sec-desc b{color:var(--ink)} 同特异性但更早，此处靠后赢，墨字落豆青底 2.54:1 的真 bug 在此修复 */
+.btn-primary,.btn-main,.btn-ghost{border-radius:999px}
+.btn-primary b,.btn-main b,.btn-ghost b{color:inherit}
+
+/* 桌面正文性小字 12px 下限收敛（audit smallLabel/smallText）；dao 数字徽章与品牌 small 为紧凑装饰基线保留 */
+.sd-when b{font-size:12px}
+.hint2{font-size:12px}
+.rs-note{font-size:12px}
+.btn-primary,.btn-main{background:var(--accent);box-shadow:0 8px 20px -10px rgba(63,122,98,.55)}
+.btn-primary:hover,.btn-main:hover{background:var(--accent-hover);color:#fff}
+
+/* 26.10 移动端密度与画框（媒体离边 ≥16px） */
+@media (max-width:900px){
+  .hero{--hp:16px}
+}
+@media (max-width:640px){
+  .entries .entry-art{height:168px}
+  .cal .date{padding:2px 8px}
+}

@@ -1,6 +1,18 @@
 /* ---------- 资讯数据（由 collect.py 生成 · 请勿手改；改内容请编辑 src/news/seed.json 后重新运行） ---------- */
 var NEWS_FEED = [
   {
+    "t": "护心，从“坐等上门”到“主动找孩子” 重庆“童心相伴”儿童心理健康关爱服务项目观察",
+    "url": "https://www.cqnews.net/c/6169/7875/web/content_1586378830734626816.html",
+    "src": "华龙网",
+    "cat": "安全提醒",
+    "sum": "华龙网成立于2000年，是重庆市委市政府官方新闻门户、国家首批省级重点新闻网站，2024年与第1眼新闻重组为第1眼TV。",
+    "stages": [],
+    "date": "2026-12-27",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "硕博培养新模式！“学位+急需高层次人才培养专项”管理办法来了",
     "url": "https://www.cqnews.net/c/6169/7868/web/content_1585966609575645184.html",
     "src": "华龙网",
@@ -1670,4 +1682,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-27 08:58", "seed": 21, "collected": 114, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-27 13:45", "seed": 21, "collected": 115, "fetchedPending": 0};

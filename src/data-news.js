@@ -61,6 +61,30 @@ var NEWS_FEED = [
     "auto": true
   },
   {
+    "t": "教育部、财政部部署进一步推进义务教育薄弱环节改善与能力提升工作",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202612/t20261225_1463818.html",
+    "src": "教育部",
+    "cat": "政策速递",
+    "sum": "",
+    "stages": [],
+    "date": "2026-12-25",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
+    "t": "国务院学位委员会关于印发《“学位+急需高层次人才培养专项”管理办法（试行）》的通知",
+    "url": "http://www.moe.gov.cn/srcsite/A22/yjss_xwgl/moe_818/202612/t20261223_1463444.html",
+    "src": "教育部",
+    "cat": "政策速递",
+    "sum": "国务院学位委员会关于印发《“学位+急需高层次人才培养专项”管理办法（试行）》的通知",
+    "stages": [],
+    "date": "2026-12-23",
+    "body": "",
+    "reviewed": true,
+    "auto": true
+  },
+  {
     "t": "新华每日电讯丨重庆忠县：探索县域义务教育优质均衡新路径",
     "url": "http://www.cq.xinhuanet.com/20261222/463cf79d8d9342ca965a098f094e422f/c.html",
     "src": "新华网重庆",
@@ -1682,4 +1706,4 @@ var NEWS_FEED = [
     "stages": []
   }
 ];
-var NEWS_META = {"generated": "2026-12-27 13:45", "seed": 21, "collected": 115, "fetchedPending": 0};
+var NEWS_META = {"generated": "2026-12-29 08:04", "seed": 21, "collected": 117, "fetchedPending": 0};

@@ -198,4 +198,18 @@
       }, 2500);
     }
   } catch (e) { /* 动效失败不影响内容 */ }
+
+  /* ---------- ⑦ 学段选择承接：点过学段卡/直达后，提醒下拉默认选中该学段 ---------- */
+  try {
+    var savedStage = localStorage.getItem('jfm_stage');
+    var subStage = document.getElementById('sub-stage');
+    if (savedStage && subStage) subStage.value = savedStage;
+    document.querySelectorAll('.stage-chips a[data-stage], .stage-doors .sd[data-stage] a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var host = a.closest('[data-stage]');
+        var stage = a.getAttribute('data-stage') || (host && host.getAttribute('data-stage'));
+        if (stage) { try { localStorage.setItem('jfm_stage', stage); } catch (e) {} }
+      });
+    });
+  } catch (e) {}
 })();

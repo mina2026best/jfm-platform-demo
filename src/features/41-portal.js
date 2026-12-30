@@ -120,9 +120,10 @@ function renderHotRank(){
       if(pool.length < 2) pool = all.filter(function(x){ return jfmRelevance(x) >= 4; });
       all = pool;
     }
+    var seen = {}; all = all.filter(function(x){ var k = jfmTitleKey(x.t); if(seen[k]) return false; seen[k] = 1; return true; });
     items = all.slice(0, 7);
-  }catch(e){ return; }
-  if(!items.length){ box.innerHTML = '<div class="empty-mini">资讯加载中…</div>'; return; }
+  }catch(e){ box.innerHTML = '<div class="empty-mini">资讯暂时无法加载，<a href="news.html">进入资讯中心 →</a></div>'; return; }
+  if(!items.length){ box.innerHTML = '<div class="empty-mini">暂无精选资讯，<a href="news.html">进入资讯中心 →</a></div>'; return; }
   /* 澎湃头版式：第 1 条做头条大卡（大图 + 衬线大标题 + 摘要），2-7 做序号榜单 */
   var lead = items[0];
   var leadKey = jfmTitleKey(lead.t);

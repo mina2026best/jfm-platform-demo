@@ -244,7 +244,7 @@ function initDao(){
   var full = document.getElementById('dao-full'), home = document.getElementById('dao-home');
   var isFullPage = /daohang\.html?$/i.test(location.pathname) || /[?&]page=daohang/.test(location.search);
   if(full && home){
-    if(isFullPage){ home.parentNode.removeChild(home); }
+    if(isFullPage){ var fold = document.getElementById('dao-fold'); if(fold) fold.parentNode.removeChild(fold); else home.parentNode.removeChild(home); }
     else {
       full.parentNode.removeChild(full);
       var sw = document.getElementById('dao-searchwrap');

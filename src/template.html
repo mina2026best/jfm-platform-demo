@@ -132,13 +132,20 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     <div class="hero-flex">
       <div>
         <div class="hero-kicker"><span class="hk-mark" aria-hidden="true"></span>花期册 · 守望每个孩子的花期</div>
-        <h1>家长的<b>关键时刻</b>，<br/>值得一份<b>可核验的确定性</b>。</h1>
+        <h1><span class="line">家长的<b>关键时刻</b>，</span><span class="line">值得一份<b>可核验的确定性</b>。</span></h1>
         <p class="sub">官方政策原文 + <b>人话解读</b> · 升学节点 <b>不错过</b> · 学校信息<b>可核验</b> · 陪读生活<b>有人管</b>。</p>
         <div class="cta-row">
           <a class="btn-primary" href="#quiz">3 分钟自查「我家能不能报」</a>
           <a class="btn-ghost" href="#calendar">看本学期升学节点</a>
         </div>
-        <div class="cd-bar" id="cd-bar" aria-live="polite"></div>
+        <div class="cd-bar" id="cd-bar" aria-live="polite"><a href="calendar.html">查看本学期升学节点 →</a></div>
+        <div class="stage-chips" id="stage-chips" aria-label="按学段直达">
+          <span class="sc-lead">按学段直达</span>
+          <a data-stage="幼升小" href="wiki.html#幼升小">幼升小</a>
+          <a data-stage="小升初" href="wiki.html#小升初">小升初</a>
+          <a data-stage="初升高" href="wiki.html#初升高">初升高</a>
+          <a data-stage="高考" href="zy.html">高考志愿</a>
+        </div>
     <div class="zy-quick" role="search" aria-label="线差位次快测">
       <span class="zq-t">测线差 · 查位次</span>
       <select id="zq-subject" aria-label="选科">
@@ -149,13 +156,6 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
       <button class="zq-btn" onclick="quickZy()">算一下 →</button>
       <span class="zq-note">2026 官方批次线 · 一分一段精确位次</span>
     </div>
-        <div class="stage-chips" id="stage-chips" aria-label="按学段直达">
-          <span class="sc-lead">按学段直达</span>
-          <a href="wiki.html#幼升小">幼升小</a>
-          <a href="wiki.html#小升初">小升初</a>
-          <a href="wiki.html#初升高">初升高</a>
-          <a href="zy.html">高考志愿</a>
-        </div>
       </div>
       <div class="hero-art" aria-hidden="true"><div id="hero-art-slot"></div></div>
     </div>
@@ -170,7 +170,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
         <span class="t-num">6,993个</span><span class="t-label">全市护学岗<i>市政府网 ↗</i></span></a>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-      <span class="data-version" id="dataVersion"></span>
+      <span class="data-version" id="dataVersion">逐条标注来源与核验日期</span>
       <a href="#data-sources" style="font-size:12px;color:var(--amber-2)">查看数据来源与核验状态 →</a>
     </div>
     <p class="guide">第一次来？选好下方学段，跟着「现在该做什么」走即可；<b>拿不准就做一次入学自查</b>。</p>
@@ -187,7 +187,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
         <h3 style="font-family:var(--serif);font-size:18px;color:var(--navy);margin:0 0 10px">重庆招考快讯 <span style="font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em">考试院 · 教委 · 官方渠道置顶</span> <a href="news.html" style="font-size:12.5px;color:var(--accent);text-decoration:none;margin-left:8px">进入资讯中心 →</a></h3>
         <div id="kuai-xun" aria-live="polite"></div>
         <h3 style="font-family:var(--serif);font-size:16px;color:var(--navy);margin:18px 0 10px">要闻与热门</h3>
-        <div id="hot-rank"><div class="empty-mini">资讯加载中…</div></div>
+        <div id="hot-rank"><div class="empty-mini">资讯正在整理，<a href="news.html">先进入资讯中心 →</a></div></div>
       </div>
       <div>
         <h3 style="font-family:var(--serif);font-size:18px;color:var(--navy);margin:0 0 10px">快捷通道</h3>
@@ -276,7 +276,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
     <div class="sec-head"><span class="no">分诊 · 四个关口</span><h2>先对准孩子的位置，再看现在该做什么</h2></div>
     <p class="sec-desc">家长最常卡住的四个关口，每个给一条主线：<b>现在该做什么</b>＋站内可直接用的工具。时间窗摘自本站升学百科与日历（逐条标来源，以官方当年发布为准）。</p>
     <div class="stage-doors" id="stage-doors">
-      <article class="sd sd-1">
+      <article class="sd sd-1" data-stage="幼升小">
         <div class="sd-top"><span class="sd-tag">幼升小</span><span class="sd-who">大班 · 提前 1 年起步</span></div>
         <h3>三对口 / 六年一户 / 落户年限，先把资格核对清楚</h3>
         <p class="sd-line">公办看「三对口」（户口 / 房产 / 实际居住），民办看摇号；二孩家庭最常踩的是「学位锁定」与「长幼随学」——都能提前核对。</p>
@@ -287,7 +287,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
           <li><a href="calendar.html#幼升小">设报名提醒</a></li>
         </ul>
       <a class="sd-more" href="wiki.html#幼升小">进入幼升小学段 →</a></article>
-      <article class="sd sd-2">
+      <article class="sd sd-2" data-stage="小升初">
         <div class="sd-top"><span class="sd-tag">小升初</span><span class="sd-who">6 年级 · 5 年级末起步</span></div>
         <h3>对口 / 摇号 / 跨区，三条路都要备料</h3>
         <p class="sd-line">先核对学籍与户籍一致性；决定参加民办摇号时，公办后路要同时准备好。</p>
@@ -298,7 +298,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
           <li><a href="compare.html">择校对比器</a></li>
         </ul>
       <a class="sd-more" href="wiki.html#小升初">进入小升初学段 →</a></article>
-      <article class="sd sd-3">
+      <article class="sd sd-3" data-stage="初升高">
         <div class="sd-top"><span class="sd-tag">初升高</span><span class="sd-who">初三 · 中考当年</span></div>
         <h3>中考看的是校内位次，不只是总分</h3>
         <p class="sd-line">指标到校占市级重点高中招生计划约 70%（2025 学年渝教基函〔2025〕21号口径；2026 年度按渝教基函〔2026〕18号执行），按校内排序分配；学籍连续是硬前提。</p>
@@ -309,7 +309,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
           <li><a href="policy.html">指标到校规则</a></li>
         </ul>
       <a class="sd-more" href="wiki.html#初升高">进入初升高学段 →</a></article>
-      <article class="sd sd-4">
+      <article class="sd sd-4" data-stage="高考">
         <div class="sd-top"><span class="sd-tag">大学与专业选报</span><span class="sd-who">高中 · 高三</span></div>
         <h3>高一选科决定专业面，出分后用位次不用绝对分</h3>
         <p class="sd-line">选科前先查目标专业的选考科目要求；填报时比对位次，别拿去年分数线直接对标今年分数。</p>
@@ -338,7 +338,7 @@ window.JFM_ANALYTICS = { ga4Id: '', plausibleDomain: '', custom: { script: 'http
       <input id="dao-search" type="search" autocomplete="off" placeholder="在全部入口里找：报名 / 划片 / 医保 / 图书馆 / 心理…" aria-label="搜索网址导航" />
       <span id="dao-result" class="dao-result"></span>
     </div>
-    <div id="dao-home" class="dao-grid"></div>
+    <details class="dao-fold" id="dao-fold"><summary>展开 6 类常用入口摘要</summary><div id="dao-home" class="dao-grid"></div></details>
     <div id="dao-full" class="dao-grid"></div>
     <p class="cmp-note" id="dao-note"></p>
     <p class="cmp-note">收录标准：官方一手源优先 · 家长一学期至少用一次 · 域名逐条核对 · 不接受付费排名。</p>

@@ -112,7 +112,7 @@ html.theme-dark .top{background:rgba(16,21,26,.97)}
 .top nav a.cta{background:var(--accent);color:#fff;border-radius:6px;padding:5px 14px;font-weight:500}
 .top nav a.cta:hover{background:var(--accent-hover);color:#fff}
 .searchbox input{border:1px solid var(--line2);border-radius:8px;background:var(--paper);
-  font-size:13px;color:var(--ink);padding:7px 14px;width:100%;box-sizing:border-box}
+  font-size:13px;color:var(--ink);padding:7px 10px;width:100%;box-sizing:border-box}
 .demo-tag{border:none;background:none;color:var(--faint);padding:0;font-size:11px;letter-spacing:.06em;white-space:nowrap;flex:0 0 auto}
 @media (max-width:1360px){.demo-tag{display:none}}
 @media (max-width:640px){.searchbox input{width:100%;min-width:0}}

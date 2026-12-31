@@ -11,7 +11,7 @@ import os as _os
 SITE_BASE = _os.environ.get('SITE_BASE', "https://mina2026best.github.io/jfm-platform-demo")
 
 # v1.19d：版本双源——ENHANCE_VER 供缓存参数，PAGE_VER 供页脚可见版本戳（用户可辨识当前所看版本，排查「没变化」）
-ENHANCE_VER = "20261231a"
+ENHANCE_VER = "20261231b"
 PAGE_VER = "v1.28"
 _os.environ.setdefault('SITE_BASE', SITE_BASE)
 ROOT = os.path.dirname(os.path.abspath(__file__))

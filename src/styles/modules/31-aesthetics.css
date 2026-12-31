@@ -1,6 +1,6 @@
 /* ---------- v0.41：排版审美升级（统一字阶 / 卡片层次 / 呼吸感 / 微交互） ---------- */
   /* —— 1. 全站阅读节奏：正文行高与段距更松弛 —— */
-  body{line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .sec-desc{line-height:1.85}
   section{padding:60px 0}
   @media (max-width:720px){ section{padding:44px 0} }

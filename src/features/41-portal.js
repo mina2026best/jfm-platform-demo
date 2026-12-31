@@ -5,7 +5,7 @@ function mountArt(){
     var hero = document.getElementById('hero-art-slot');
     if(hero && !hero.hasChildNodes()){
       var hu = artPhotoURL('hero');
-      if(hu) hero.innerHTML = '<img decoding="async" src="' + hu + '" alt="重庆校园实景照片">';
+      if(hu) hero.innerHTML = '<img fetchpriority="high" decoding="async" src="' + hu + '" alt="重庆校园实景照片">';
       else hero.innerHTML = artSVG('hero');
     }
   }catch(e){}

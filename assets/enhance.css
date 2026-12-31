@@ -1064,9 +1064,9 @@ footer h3{color:#fff;font-size:14px;margin-bottom:10px}
 .trust .t-label{font-size:12.5px;letter-spacing:.02em}
 
 /* 23.7 顶栏字号控件连体化（A / A+ / A++ 分段） */
-.fs-ctl{display:flex;align-items:center;gap:0;background:var(--accent-soft);border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.fs-ctl{display:flex;align-items:center;gap:0;flex:0 0 auto;background:var(--accent-soft);border:1px solid var(--line2);border-radius:999px;overflow:hidden}
 .fs-lead{font-size:11px;color:var(--muted);padding:0 10px 0 14px;letter-spacing:.1em;white-space:nowrap}
-.fs-btn{border:none;background:none;border-radius:0;border-left:1px solid var(--line2);padding:10px 11px;min-height:38px;cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);line-height:1}
+.fs-btn{border:none;background:none;border-radius:0;border-left:1px solid var(--line2);padding:10px 11px;min-height:38px;cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);line-height:1;white-space:nowrap;flex:0 0 auto}
 .fs-btn:first-of-type{border-left:none}
 .fs-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
 .fs-btn:hover{color:var(--accent)}
